@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Farm</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d0f12; --ink:#e9edf2; --mute:#98a2b1; --line:#242a32; --gold:#ffba2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:72px 20px 96px; }
+  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 .4em; letter-spacing:-.02em; }
+  h2 { font-size:1.15rem; margin:2.4em 0 .6em; }
+  p { color:#cfd6df; }
+  .lede { font-size:1.1rem; color:var(--mute); margin-bottom:2.4em; }
+  ul { color:#cfd6df; padding-left:1.2em; }
+  li { margin:.4em 0; }
+  a { color:var(--gold); }
+  footer { margin-top:4em; padding-top:1.4em; border-top:1px solid var(--line);
+           color:var(--mute); font-size:.92rem; }
+  footer a { margin-right:1.2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Shorts Farm</h1>
+  <p class="lede">A private tool that renders short videos and uploads them to its
+     operator&rsquo;s own YouTube channels.</p>
+
+  <h2>What it does</h2>
+  <p>Shorts Farm builds short vertical videos from public data and openly licensed
+     stock footage, then publishes them on a schedule to YouTube channels owned by
+     the person running it. It is a personal automation tool, not a product, and it
+     is not offered to other people.</p>
+
+  <h2>What it connects to</h2>
+  <ul>
+    <li><strong>YouTube Data API</strong> &mdash; to upload finished videos to the
+        operator&rsquo;s own channels. This is the only Google permission it asks for.</li>
+    <li>Public data sources such as SEC EDGAR, FRED, the World Bank and USGS.</li>
+    <li>Pexels, for stock footage used under the Pexels licence.</li>
+  </ul>
+
+  <h2>Who can use it</h2>
+  <p>Only the operator. Sign-in is limited to the Google accounts that own the
+     channels being published to. There are no other users and no public sign-up.</p>
+
+  <footer>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of service</a>
+  </footer>
+</div>
+</body>
+</html>
