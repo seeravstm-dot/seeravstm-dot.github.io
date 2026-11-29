@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matvey Karyakin — Python / Go backend</title>
+<meta name="description" content="Backend и автоматизация на Python и Go: парсеры, платёжные интеграции, API, self-healing инфраструктура.">
+<meta property="og:title" content="Matvey Karyakin — Python / Go backend">
+<meta property="og:description" content="Parsers that survive being killed, payment flows that survive being delivered twice, services that survive their provider going down.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙</text></svg>">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel-2: #1c2128;
+    --line: #30363d; --line-soft: #21262d;
+    --text: #e6edf3; --muted: #9198a1; --dim: #6e7681;
+    --accent: #7ee787; --accent-dim: #2ea043;
+    --link: #79c0ff; --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+  /* ---------- language toggle ---------- */
+  .langbar { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.85);
+             backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-soft); }
+  .langbar .wrap { display: flex; justify-content: flex-end; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+  .langbtn { background: transparent; border: 1px solid var(--line); color: var(--muted);
+             padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .langbtn[aria-pressed="true"] { background: var(--panel-2); color: var(--text); border-color: var(--dim); }
+  [data-lang="ru"] .en, [data-lang="en"] .ru { display: none; }
+
+  /* ---------- hero ---------- */
+  header { padding: 56px 0 40px; border-bottom: 1px solid var(--line-soft); }
+  h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -0.5px; }
+  .role { color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line);
+             padding: 7px 14px; border-radius: 8px; color: var(--text); font-size: 14px; font-weight: 500; }
+  .links a:hover { border-color: var(--dim); background: var(--panel); text-decoration: none; }
+
+  /* ---------- sections ---------- */
+  section { padding: 44px 0; border-bottom: 1px solid var(--line-soft); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.4px;
+       color: var(--dim); margin: 0 0 6px; font-weight: 700; }
+  .sub { color: var(--muted); margin: 0 0 24px; max-width: 64ch; font-size: 15px; }
+
+  /* ---------- project cards ---------- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 22px; margin-bottom: 14px; }
+  .card:hover { border-color: var(--dim); }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .card-head h3 { margin: 0; font-size: 17px; font-family: var(--mono); font-weight: 600; }
+  .tests { font-size: 12px; color: var(--accent); border: 1px solid var(--accent-dim);
+           border-radius: 20px; padding: 1px 9px; font-weight: 600; white-space: nowrap; }
+  .card p { margin: 8px 0; color: var(--muted); font-size: 15px; }
+  .card strong { color: var(--text); font-weight: 600; }
+  .look { margin: 12px 0 0; padding: 12px 14px; background: var(--panel-2);
+          border-left: 2px solid var(--accent-dim); border-radius: 0 6px 6px 0; font-size: 14px; }
+  .look b { color: var(--text); }
+  .run { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-top: 10px; }
+
+  /* ---------- client work ---------- */
+  .work { border-left: 2px solid var(--line); padding: 2px 0 2px 18px; margin-bottom: 22px; }
+  .work h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .work p { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+  .nums { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .num { font-family: var(--mono); font-size: 12px; background: var(--panel-2);
+         border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; color: var(--text); }
+
+  /* ---------- services + stack ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .svc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .svc h3 { margin: 0 0 6px; font-size: 15px; }
+  .svc p { margin: 0; color: var(--muted); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-family: var(--mono); font-size: 13px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; color: var(--muted); }
+
+  footer { padding: 32px 0 60px; color: var(--dim); font-size: 14px; }
+
+  @media (max-width: 600px) {
+    header { padding: 36px 0 28px; }
+    h1 { font-size: 27px; }
+    .card, .svc { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="langbar"><div class="wrap">
+  <button class="langbtn" data-set="ru" aria-pressed="true">RU</button>
+  <button class="langbtn" data-set="en" aria-pressed="false">EN</button>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <h1>Matvey Karyakin</h1>
+  <div class="role">
+    <span class="ru">Backend и автоматизация · Python, Go</span>
+    <span class="en">Backend and automation · Python, Go</span>
+  </div>
+  <p class="lede">
+    <span class="ru">Беру на себя ту часть системы, которая должна что-то пережить:
+      парсер, который убили на сороковом часе, платёжный вебхук, пришедший четыре раза,
+      сервис, у которого отвалился внешний провайдер.</span>
+    <span class="en">I take on the part of a system that has to survive something:
+      a crawl killed at hour forty, a payment notification delivered four times,
+      a service whose provider goes down mid-request.</span>
+  </p>
+  <div class="links">
+    <a href="https://github.com/seeravstm-dot">GitHub</a>
+    <a href="#code"><span class="ru">Код</span><span class="en">Code</span></a>
+    <a href="#work"><span class="ru">Коммерческие проекты</span><span class="en">Client work</span></a>
+  </div>
+</header>
+
+<section id="code">
+  <h2><span class="ru">Открытый код</span><span class="en">Open source</span></h2>
+  <p class="sub">
+    <span class="ru">Каждый запускается одной командой <code>docker compose up</code> — без ключей,
+      без аккаунтов и без обращения к чужим сайтам. Демо работает офлайн и печатает, что сделало.</span>
+    <span class="en">Each one runs with <code>docker compose up</code> — no API key, no account,
+      no access to anyone else's site. The demo runs offline and prints what it did.</span>
+  </p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/async-catalog-parser">async-catalog-parser</a></h3>
+      <span class="tests">110 tests</span>
+    </div>
+    <p>
+      <span class="ru">Парсер каталогов, который можно убить и перезапустить. Написан после сбора
+        ~6 300 карточек из каталога промышленных запчастей на ~194 000 URL, где ломался никогда не разбор.</span>
+      <span class="en">A catalog crawler you can kill and restart. Built after collecting ~6 300 dealer
+        records from a ~194 000-URL industrial parts catalog, where the parsing was never what broke.</span>
+    </p>
+    <div class="look">
+      <b>parser/queue.py</b> —
+      <span class="ru">воркер держит <i>лизу</i>, а не лок, поэтому смерть воркера и перезагрузка машины —
+        одно и то же событие. Попытки считаются в момент взятия задачи, так что URL, роняющий воркер,
+        исчерпает лимит, а не зациклится.</span>
+      <span class="en">a worker holds a <i>lease</i>, not a lock, so a dead worker and a reboot are the
+        same event. Attempts count at claim time, so a URL that crashes its worker runs out of attempts
+        instead of looping forever.</span>
+      <br><br>
+      <b>parser/browser.py</b> —
+      <span class="ru">429 у одного воркера остужает хост для всех. Мягкий cookie-гейт разобран отдельно:
+        ответ, который тебя блокирует, в нём же выдаёт пропуск — немедленный повтор ускорил демо-обход
+        с 64,7 с до 5,9 с.</span>
+      <span class="en">a 429 seen by one worker cools down the host for all of them. A soft cookie gate is
+        special-cased: the response that blocks you hands you the pass, and retrying at once took the demo
+        crawl from 64.7 s to 5.9 s.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/tg-bot-payments">tg-bot-payments</a></h3>
+      <span class="tests">136 tests</span>
+    </div>
+    <p>
+      <span class="ru">Telegram-бот с подписками, чей платёжный вебхук переживает четырёхкратную доставку.
+        Провайдеры гарантируют «хотя бы один раз», а не «ровно один».</span>
+      <span class="en">A Telegram subscription bot whose payment webhook survives being delivered four
+        times. Providers guarantee <i>at least once</i>, never exactly once.</span>
+    </p>
+    <div class="look">
+      <b>payments/webhook.py</b> —
+      <span class="ru">пять режимов отказа, на каждый по тесту: повторная доставка, падение процесса между
+        «записали» и «выдали», <code>canceled</code> после <code>succeeded</code>, подменённая сумма,
+        вебхук на неизвестный платёж. Второй пункт — причина, по которой выдача доступа принимает чужую
+        транзакцию: есть тест, который роняет процесс посреди выдачи и проверяет, что не закоммичено ничего.</span>
+      <span class="en">five failure modes with a test each: the same notification twice, a crash between
+        “recorded” and “applied”, <code>canceled</code> after <code>succeeded</code>, a tampered amount, a
+        notification for an unknown payment. The second is why the access grant takes a caller's
+        transaction — a test crashes the process mid-grant and asserts nothing was committed.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/fastapi-analytics-api">fastapi-analytics-api</a></h3>
+      <span class="tests">169 tests</span>
+    </div>
+    <p>
+      <span class="ru">Вопрос словами — строки в ответ, с проверкой сгенерированного SQL до выполнения.</span>
+      <span class="en">Ask a question in words, get rows back — with the generated SQL checked before it runs.</span>
+    </p>
+    <div class="look">
+      <b>app/security/sql_guard.py</b> —
+      <span class="ru">и в модуле прямо сказано, что это <i>вторая</i> линия обороны, а не первая. Ловит
+        <code>WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x</code> — валидный PostgreSQL и
+        реальный способ обойти проверку, читающую только первое слово.</span>
+      <span class="en">and the module is explicit that it is the <i>second</i> line of defence, not the
+        first. It catches <code>WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x</code>, valid
+        PostgreSQL and a real way past a check that reads only the first word.</span>
+      <br><br>
+      <b>app/providers/fallback.py</b> —
+      <span class="ru">таймаут повторяем, отклонённый ключ нет; circuit breaker не может намертво заглушить
+        сервис — если открыты все, пробуются всё равно все.</span>
+      <span class="en">a timeout is retried, a rejected key is not, and the circuit breaker cannot deadlock
+        the service: if every breaker is open, every provider is tried anyway.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/devops-agent">devops-agent</a></h3>
+      <span class="tests">154 tests</span>
+    </div>
+    <p>
+      <span class="ru">Сторож, который замечает, что стек сломался, разбирается почему, чинит и затем
+        проверяет, помогло ли. Интересен не способ заставить модель предложить <code>docker restart</code>,
+        а что происходит, когда она предлагает что-то другое.</span>
+      <span class="en">A watchdog that notices a stack is broken, works out why, fixes it, then checks
+        whether the fix worked. The interesting question is not how to make a model suggest
+        <code>docker restart</code> — it is what happens when it suggests something else.</span>
+    </p>
+    <div class="look">
+      <b>agent/actions.py</b> —
+      <span class="ru">модель выбирает <i>имя из списка</i> и никогда не передаёт команду, поэтому
+        санировать нечего. Действия — заранее собранные векторы аргументов, <code>shell=False</code>,
+        параметры сверяются с белым списком точно: <code>container="web; rm -rf /"</code> отклоняется,
+        а не экранируется. 24 враждебных входа в тестах, и каждый раз выполнено ноль команд.</span>
+      <span class="en">the model picks a <i>name from a list</i> and never supplies a command, so there is
+        nothing to sanitise. Actions are pre-built argument vectors, <code>shell=False</code>, and
+        parameters must match an allowlist exactly: <code>container="web; rm -rf /"</code> is rejected,
+        not escaped. 24 hostile inputs in the tests, zero commands executed each time.</span>
+      <br><br>
+      <b>agent/runner.py</b> —
+      <span class="ru">после действия идёт повторная проба: <code>docker exec</code> с кодом 0 — не
+        выздоровление, выздоровление это HTTP 200. После трёх неудач по одному инциденту перестаёт
+        действовать, потому что цикл перезапусков превращает деградацию в полный отказ.</span>
+      <span class="en">it probes again after acting: <code>docker exec</code> exiting 0 is not recovery,
+        HTTP 200 is. After three failed attempts on one incident it stops acting — a restart loop turns a
+        degraded service into a dead one.</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2><span class="ru">Коммерческие проекты</span><span class="en">Client work</span></h2>
+  <p class="sub">
+    <span class="ru">Код под NDA, поэтому здесь только задача, решение и проверяемые цифры.
+      Заказчики не названы намеренно.</span>
+    <span class="en">The code is under NDA, so this is the problem, the approach and the numbers.
+      Clients are deliberately not named.</span>
+  </p>
+
+  <div class="work">
+    <h3><span class="ru">Подбор паспортов качества к спецификациям</span>
+        <span class="en">Matching quality certificates to construction specifications</span></h3>
+    <p>
+      <span class="ru">Инженеры ПТО вручную перебирали архив из 1 500–3 000 сканов, чтобы приложить документ
+        к каждой строке спецификации. Гибридный OCR: текстовый слой читается бесплатно, в OCR уходят только
+        настоящие сканы, результат кэшируется по хешу файла. Правило zero-false-green: числовые параметры
+        сверяет код, а не модель, поэтому сертификат на другую толщину не пройдёт как «готово».</span>
+      <span class="en">QA engineers were hand-searching an archive of 1 500–3 000 scans to attach a document
+        to every line of a specification. Hybrid OCR: the text layer is read for free, only true scans go to
+        OCR, results cached by file hash. A zero-false-green rule — numeric parameters are checked by code,
+        not by the model, so a certificate for a different thickness cannot pass as ready.</span>
+    </p>
+    <div class="nums">
+      <span class="num">53 <span class="ru">позиции</span><span class="en">positions</span> &lt; 1 min</span>
+      <span class="num">1 500–3 000 <span class="ru">документов</span><span class="en">documents</span></span>
+      <span class="num">Python · Yandex Vision · PyMuPDF · SQLite FTS5 · openpyxl</span>
+    </div>
+  </div>
+
+  <div class="work">
+    <h3><span class="ru">Парсер дилерских каталогов запчастей</span>
+        <span class="en">Dealer parts catalog crawler</span></h3>
+    <p>
+      <span class="ru">Каталоги большие, меняются и вручную не поддерживаются. Очередь на SQLite с
+        чекпоинтами, обход по категориям и пагинации, нормализованный экспорт и обновление магазина
+        через REST.</span>
+      <span class="en">Catalogs that are large, change over time and cannot be maintained by hand. A
+        persistent SQLite queue with checkpoints, category and pagination traversal, normalised exports and
+        store updates over REST.</span>
+    </p>
+    <div class="nums">
+      <span class="num">6 293 <span class="ru">карточки</span><span class="en">records</span></span>
+      <span class="num">~194 000 URL</span>
+      <span class="num">Python · Playwright · SQLite · Docker · CS-Cart REST</span>
+    </div>
+  </div>
+
+  <div class="work">
+    <h3><span class="ru">Шлюз к моделям на Go</span><span class="en">Model gateway in Go</span></h3>
+    <p>
+      <span class="ru">Один REST-интерфейс к четырём семействам провайдеров: маршрутизация по цене,
+        задержке и доступности, переключение при ошибках, лимиты на Redis, стриминг через SSE,
+        метрики в Prometheus. Конкурентную нагрузку проверял k6.</span>
+      <span class="en">One REST interface over four provider families: routing by price, latency and
+        availability, failover, Redis rate limits, SSE streaming, Prometheus metrics. Concurrency
+        exercised with k6.</span>
+    </p>
+    <div class="nums">
+      <span class="num">4 <span class="ru">провайдера</span><span class="en">provider families</span></span>
+      <span class="num">Go · Gin · Redis · PostgreSQL · Prometheus · Grafana · k6</span>
+    </div>
+  </div>
+
+  <div class="work">
+    <h3><span class="ru">Сверка прайс-листов поставщиков с каталогом</span>
+        <span class="en">Reconciling supplier price lists against a catalog</span></h3>
+    <p>
+      <span class="ru">Прайсы приходят в Excel и PDF, каталог большой, ручная сверка не масштабируется.
+        Нормализация названий, кандидаты по штрихкодам и кодам поставщика, разделение на подтверждённые,
+        спорные и требующие проверки, отчёты с объяснением каждого решения.</span>
+      <span class="en">Price lists arrive as Excel and PDF against a large catalog, and manual matching
+        does not scale. Name normalisation, candidates by barcode and supplier code, a split between
+        confirmed, disputed and review-needed, and reports that explain every decision.</span>
+    </p>
+    <div class="nums">
+      <span class="num">21 300 <span class="ru">товаров</span><span class="en">products</span></span>
+      <span class="num">433 <span class="ru">подгруппы</span><span class="en">subgroups</span></span>
+      <span class="num">Python · PostgreSQL · SHA-256 · XLSX</span>
+    </div>
+  </div>
+
+  <div class="work">
+    <h3><span class="ru">Автоматизация маркетинга и тендеров для B2B</span>
+        <span class="en">Marketing and tender automation for industrial B2B</span></h3>
+    <p>
+      <span class="ru">Self-hosted n8n: кросспостинг в пять площадок с адаптацией под лимиты каждой,
+        модерация через Telegram с кнопками до публикации, сбор данных о конкурентах из реестров и карт,
+        мониторинг закупок. Логирование каждого прогона и отчёт о том, что прошло и что упало.</span>
+      <span class="en">Self-hosted n8n: cross-posting to five platforms with per-platform limits, Telegram
+        approval before anything is published, competitor data from public registries and maps, and
+        procurement monitoring. Every run logged, with a report of what went out and what failed.</span>
+    </p>
+    <div class="nums">
+      <span class="num">5 <span class="ru">площадок</span><span class="en">platforms</span></span>
+      <span class="num">n8n · Python · PostgreSQL · Telegram Bot API</span>
+    </div>
+  </div>
+
+  <div class="work">
+    <h3><span class="ru">SEO-описания товаров для производителя климатической техники</span>
+        <span class="en">SEO product descriptions for a climate-equipment manufacturer</span></h3>
+    <p>
+      <span class="ru">В каталоге только названия, характеристики разбросаны по сайтам. Сбор проверенных
+        характеристик с приоритетом официальных источников, генерация готового HTML обратно в ту же книгу
+        Excel без изменения структуры. Если данные не подтверждены — цифры не выдумываются.</span>
+      <span class="en">The catalog held only names; specifications were scattered across sites. Verified
+        specifications gathered with manufacturer sources preferred, HTML written back into the same
+        workbook without changing its structure. Where data could not be confirmed, no numbers are invented.</span>
+    </p>
+    <div class="nums">
+      <span class="num">PHP · PhpSpreadsheet · cURL · HTML</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ru">Что делаю</span><span class="en">What I build</span></h2>
+  <div class="grid">
+    <div class="svc">
+      <h3><span class="ru">Парсеры и конвейеры данных</span><span class="en">Scrapers and data pipelines</span></h3>
+      <p><span class="ru">Playwright или обычный HTTP, продолжаются после перезапуска, выгрузка в вашу базу или API магазина.</span>
+         <span class="en">Playwright or plain HTTP, resumable across restarts, exports to your database or store API.</span></p>
+    </div>
+    <div class="svc">
+      <h3><span class="ru">Telegram-боты</span><span class="en">Telegram bots</span></h3>
+      <p><span class="ru">Подписки, оплата, админка, модерация с подтверждением.</span>
+         <span class="en">Subscriptions, payments, an admin surface, moderation flows.</span></p>
+    </div>
+    <div class="svc">
+      <h3><span class="ru">Бэкенд-сервисы</span><span class="en">Backend services</span></h3>
+      <p><span class="ru">FastAPI и Go/Gin, PostgreSQL, Redis, Docker Compose, метрики.</span>
+         <span class="en">FastAPI and Go/Gin, PostgreSQL, Redis, Docker Compose, metrics.</span></p>
+    </div>
+    <div class="svc">
+      <h3><span class="ru">Автоматизация процессов</span><span class="en">Workflow automation</span></h3>
+      <p><span class="ru">Self-hosted n8n и Make, мультиканальная публикация, подтверждение человеком.</span>
+         <span class="en">Self-hosted n8n and Make, multi-channel publishing, human-in-the-loop approval.</span></p>
+    </div>
+    <div class="svc">
+      <h3><span class="ru">Обработка документов</span><span class="en">Document processing</span></h3>
+      <p><span class="ru">OCR-конвейеры, где решения проверяются детерминированно, а не угадываются моделью.</span>
+         <span class="en">OCR pipelines where decisions are verified deterministically, not guessed.</span></p>
+    </div>
+    <div class="svc">
+      <h3><span class="ru">Интеграции с моделями</span><span class="en">Model integrations</span></h3>
+      <p><span class="ru">Маршрутизация между провайдерами, переключение при сбоях, проверка того, что модель сгенерировала.</span>
+         <span class="en">Routing between providers, failover, and checking whatever the model produced.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Stack</h2>
+  <div class="chips">
+    <span class="chip">Python</span><span class="chip">Go</span><span class="chip">FastAPI</span>
+    <span class="chip">Gin</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span>
+    <span class="chip">Redis</span><span class="chip">Playwright</span><span class="chip">aiogram</span>
+    <span class="chip">Docker Compose</span><span class="chip">Nginx</span><span class="chip">Prometheus</span>
+    <span class="chip">n8n</span><span class="chip">PyMuPDF</span><span class="chip">pytest</span>
+  </div>
+</section>
+
+<footer>
+  <span class="ru">Связь — через issue в любом из репозиториев выше или в профиле
+    <a href="https://github.com/seeravstm-dot">GitHub</a>.</span>
+  <span class="en">Get in touch through an issue on any repository above, or via
+    <a href="https://github.com/seeravstm-dot">GitHub</a>.</span>
+</footer>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.langbtn');
+
+    function apply(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.dataset.set); });
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
+    if (!saved) {
+      // Follow the browser: Russian for a Russian-speaking visitor, English
+      // for everyone else. The toggle overrides it and the choice sticks.
+      var prefers = (navigator.languages || [navigator.language || 'en']).join(',');
+      saved = /\bru\b|^ru|,ru/i.test(prefers) ? 'ru' : 'en';
+    }
+    apply(saved);
+  })();
+</script>
+</body>
+</html>
