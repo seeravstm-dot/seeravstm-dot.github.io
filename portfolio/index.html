@@ -250,6 +250,44 @@
         degraded service into a dead one.</span>
     </div>
   </div>
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/seatqueue">seatqueue</a></h3>
+      <span class="tests">7 tests · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">Запись на занятия с листом ожидания. Место, повышение из очереди при отмене
+        и события о том и другом пишутся одной транзакцией или не пишутся вовсе. Команда, пришедшая
+        дважды, выполняется один раз. Только стандартная библиотека.</span>
+      <span class="en">Booking with a waitlist. A seat, the promotion it causes when someone cancels,
+        and the events announcing both are written in one transaction or not at all. A command that
+        arrives twice does its work once. Standard library only.</span>
+    </p>
+    <div class="look">
+      <b>seatqueue.py</b> —
+      <span class="ru">прогон на 120 группах: 30 000 заявок, 4 200 повторов, 1 200 отмен.
+        Записанных ровно 2 400 — по 20 на группу, ни одного лишнего места; отмен и повышений
+        из очереди поровну. Бенчмарк проверяет это сам и падает, если сходится не всё.</span>
+      <span class="en">a run over 120 classes: 30 000 bookings, 4 200 replays, 1 200 cancellations.
+        Exactly 2 400 seats taken — 20 per class, not one extra — and cancellations and promotions
+        match one for one. The benchmark asserts all of it and fails loudly if anything slips.</span>
+      <br><br>
+      <b>190 с → 9–13 с</b> —
+      <span class="ru">дело было не в запросах: 35 400 команд открывали по отдельному соединению,
+        и каждый коммит делал fsync. Переиспользование соединений и <code>synchronous=NORMAL</code>
+        в режиме WAL. Это размен на долговечность, поэтому он вынесен в параметр, а не вшит.</span>
+      <span class="en">the queries were never the problem: 35 400 commands each opened their own
+        connection and every commit fsynced. Connections are now pooled per thread and
+        <code>synchronous=NORMAL</code> in WAL mode. That is a durability trade-off, so it is a
+        parameter rather than a decision made for you.</span>
+      <br><br>
+      <b>CI на Windows</b> —
+      <span class="ru">все три найденных бага были из тех, что видны только там, где открытый файл
+        нельзя удалить. На одном Linux не нашёлся бы ни один.</span>
+      <span class="en">all three bugs found here were the kind that only appear where an open file
+        cannot be deleted. Testing on Linux alone would have found none of them.</span>
+    </div>
+  </div>
 </section>
 
 <section id="work">
