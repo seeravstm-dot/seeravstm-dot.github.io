@@ -288,6 +288,49 @@
         cannot be deleted. Testing on Linux alone would have found none of them.</span>
     </div>
   </div>
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/dispatchmesh">dispatchmesh</a></h3>
+      <span class="tests">14 tests · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">Сверка отправлений между CRM, складом и перевозчиком. Показывает случаи
+        вроде «CRM отменила заказ, а перевозчик его доставил», и по каждому видно, на чём основан
+        статус и какие отправления просрочены.</span>
+      <span class="en">Shipment reconciliation across CRM, warehouse and carrier feeds. It surfaces
+        cases like "the CRM cancelled the order and the carrier delivered it", and for each one shows
+        what the status rests on and which shipments are overdue.</span>
+    </p>
+    <div class="look">
+      <b>dispatchmesh/store.py</b> —
+      <span class="ru">журнал событий — источник истины, состояние из него выводится и может быть
+        пересобрано. Повтор с тем же содержимым считается дублем, а попытка переиспользовать
+        идентификатор с другими данными уходит в карантин, а не затирает известное. Голова источника
+        двигается только вперёд, поэтому опоздавшее событие не тянет отправление назад.</span>
+      <span class="en">the event journal is the record and the state is derived from it, so the
+        projection can be thrown away and rebuilt. A replay with the same payload counts as a
+        duplicate; reusing an id with different content goes to quarantine instead of overwriting
+        what is known. Heads only move forward, so a late event cannot drag a shipment backwards.</span>
+      <br><br>
+      <b>500 000 отправлений, 2 млн событий</b> —
+      <span class="ru">1 025 000 повторов не создали ни одной записи, 500 конфликтов в карантине,
+        аудит журнала и проекций чист во всех 8 разделах. Бенчмарк проверяет это сам и падает,
+        если хоть что-то не сошлось. Два записанных прогона на разном железе: 46 с и 141 с —
+        счётчики одинаковые, разница только в диске.</span>
+      <span class="en">1 025 000 replays created nothing, 500 conflicts quarantined, and the audit of
+        journal against projections is clean across all 8 shards. The benchmark asserts all of it and
+        fails if anything slips. Two recorded runs on different hardware, 46 s and 141 s: identical
+        counts, and the spread is the disk.</span>
+      <br><br>
+      <b>Тест с убитым процессом</b> —
+      <span class="ru">дочерний процесс открывает транзакцию и завершается через <code>os._exit</code>.
+        Зафиксированное обязано уцелеть, незавершённое — исчезнуть. На этом держится весь замысел,
+        поэтому это проверяется, а не предполагается.</span>
+      <span class="en">a child process opens a write transaction and exits through
+        <code>os._exit</code>. Committed state has to survive and the in-flight write has to vanish.
+        The whole design rests on that, so it is tested rather than assumed.</span>
+    </div>
+  </div>
 </section>
 
 <section id="work">
