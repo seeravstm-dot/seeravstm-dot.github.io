@@ -64,7 +64,7 @@ PAD = 70
 tracked((PAD, 58), "PYTHON  ·  GO  ·  BACKEND & AUTOMATION", ui(21, "b"), GREEN, 3.2)
 
 # --- name -----------------------------------------------------------------
-d.text((PAD - 4, 92), "Matvey Karyakin", font=ui(86, "b"), fill=TEXT)
+d.text((PAD - 4, 92), "Matvei Karyakin", font=ui(86, "b"), fill=TEXT)
 
 # --- role -----------------------------------------------------------------
 y = 205
