@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matvei Karyakin — Python / Go backend: 9 repositories, 632 tests, CI green on Linux and Windows">
+<meta property="og:image:alt" content="Matvei Karyakin — Python / Go / Rust backend: 10 repositories, 638 tests, CI green on Linux and Windows">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Matvei Karyakin — Python / Go backend">
-<meta name="twitter:description" content="Nine open repositories, 632 tests green on Linux and Windows, three reports you can open in the browser.">
+<meta name="twitter:description" content="Ten open repositories, 638 tests green on Linux and Windows, four reports you can open in the browser.">
 <meta name="twitter:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://seeravstm-dot.github.io/portfolio/">
@@ -154,10 +154,10 @@
   </div>
 
   <div class="facts">
-    <div class="fact"><b>9</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
-    <div class="fact"><b>632</b><span class="ru">теста, CI зелёный</span><span class="en">tests, CI green</span></div>
+    <div class="fact"><b>10</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
+    <div class="fact"><b>638</b><span class="ru">тестов, CI зелёный</span><span class="en">tests, CI green</span></div>
     <div class="fact"><b>Linux + Windows</b><span class="ru">Python 3.11 · 3.12 · 3.13</span><span class="en">Python 3.11 · 3.12 · 3.13</span></div>
-    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у пяти из девяти</span><span class="en">dependencies in five of the nine</span></div>
+    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из десяти</span><span class="en">dependencies in six of the ten</span></div>
   </div>
 
   <div class="reports">
@@ -173,10 +173,14 @@
       <b>lotlens</b>
       <span class="ru">Куда ушла дефектная партия →</span>
       <span class="en">Where the suspect lot went →</span></a>
+    <a class="report" href="demo/voxeldelta.html">
+      <b>voxel-delta</b>
+      <span class="ru">Что изменилось между 3D-съёмками →</span>
+      <span class="en">What changed between two 3D scans →</span></a>
   </div>
   <p class="sub" style="margin:12px 0 0;font-size:13px">
-    <span class="ru">Готовые отчёты — открываются в браузере, без установки. Данные синтетические, считает их код из репозиториев.</span>
-    <span class="en">Generated reports that open in the browser, nothing to install. Synthetic data, produced by the code in those repositories.</span>
+    <span class="ru">Открываются в браузере, без установки. Данные синтетические, считает их код из репозиториев; последний считает прямо у вас, на Rust через WebAssembly.</span>
+    <span class="en">They open in the browser with nothing to install. Synthetic data, produced by the code in those repositories; the last one computes in front of you, in Rust via WebAssembly.</span>
   </p>
 </header>
 
@@ -504,6 +508,54 @@
         aborts the run. Two recorded runs on different hardware, identical counts.</span>
     </div>
     <a class="demo" href="demo/lotlens.html">
+      <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/voxel-delta">voxel-delta</a></h3>
+      <span class="tests">Rust + WebAssembly · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">Два совмещённых 3D-скана одного помещения на входе — карта того, что появилось
+        и что исчезло, на выходе. Один HTML-файл: движок на Rust зашит в него как WebAssembly,
+        сканы читаются через File API и никуда не уходят.</span>
+      <span class="en">Two co-registered 3D scans of the same room in, a map of what appeared and what
+        vanished out. One HTML file: the Rust engine is embedded in it as WebAssembly, and the scans
+        are read through the File API and never leave the machine.</span>
+    </p>
+    <div class="look">
+      <b>Воспроизводимый бинарник</b> —
+      <span class="ru">в файле лежат 39 758 байт WebAssembly в base64: глазами такое не прочитать,
+        и обычно это просьба поверить на слово. Поэтому CI на каждый push собирает модуль из
+        <code>src/</code> заново, пересобирает <code>viewer.html</code> и <b>падает при расхождении
+        хоть в одном байте</b>, а хеши пишет в лог. Сейчас сходится: <code>e594fe6a…</code></span>
+      <span class="en">the file carries 39 758 bytes of WebAssembly as base64 — unreadable by eye,
+        and normally a request to take it on trust. So CI rebuilds the module from <code>src/</code>
+        on every push, regenerates <code>viewer.html</code> and <b>fails on a single differing
+        byte</b>, logging both hashes. It currently matches: <code>e594fe6a…</code></span>
+      <br><br>
+      <b>Ничего наружу</b> —
+      <span class="ru">у самого модуля <b>ноль импортов</b>: он не может обратиться ни к сети,
+        ни к файлам — только к переданной ему памяти, и экспортирует ровно три функции. Страница
+        вдобавок закрыта политикой <code>connect-src 'none'</code>, а браузерный тест проверяет,
+        что за весь сценарий ушло 0 HTTP-запросов.</span>
+      <span class="en">the module itself has <b>zero imports</b>: it cannot reach the network or the
+        filesystem, only the memory handed to it, and exports exactly three functions. The page is
+        additionally locked down with <code>connect-src 'none'</code>, and the browser test asserts
+        that the whole scenario issued 0 HTTP requests.</span>
+      <br><br>
+      <b>2 млн точек</b> —
+      <span class="ru">по 1 млн в каждом скане, ровно <b>20 000 исчезнувших</b> и <b>20 000 новых</b>
+        ячеек. Ожидаемое число считается независимо из параметров генератора, и прогон падает при
+        расхождении. 0,59 с в нативном Rust, 0,98 с в WebAssembly — и 1,39 с на второй, более
+        медленной машине с теми же счётчиками.</span>
+      <span class="en">one million per scan, exactly <b>20 000 removed</b> and <b>20 000 added</b>
+        cells. The expected figure is derived independently from the generator's parameters and the
+        run fails on a mismatch. 0.59 s in native Rust, 0.98 s in WebAssembly — and 1.39 s on a
+        second, slower machine with identical counts.</span>
+    </div>
+    <a class="demo" href="demo/voxeldelta.html">
       <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
   </div>
 </section>

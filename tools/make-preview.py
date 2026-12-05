@@ -61,7 +61,7 @@ def rrect(box, radius, fill, outline):
 PAD = 70
 
 # --- eyebrow --------------------------------------------------------------
-tracked((PAD, 58), "PYTHON  ·  GO  ·  BACKEND & AUTOMATION", ui(21, "b"), GREEN, 3.2)
+tracked((PAD, 58), "PYTHON  ·  GO  ·  RUST  ·  BACKEND & AUTOMATION", ui(20, "b"), GREEN, 2.8)
 
 # --- name -----------------------------------------------------------------
 d.text((PAD - 4, 92), "Matvei Karyakin", font=ui(86, "b"), fill=TEXT)
@@ -75,10 +75,10 @@ d.text((PAD, y), part1, font=f_r, fill=MUTED)
 d.text((PAD + d.textlength(part1, font=f_r), y), part2, font=f_b, fill=TEXT)
 
 # --- stat cards -----------------------------------------------------------
-stats = [("9",       "открытых репозиториев"),
-         ("632",     "теста, CI зелёный"),
-         ("Linux + Windows", "3.11 · 3.12 · 3.13"),
-         ("3",       "отчёта открыть в браузере")]
+stats = [("10",      "открытых репозиториев"),
+         ("638",     "тестов, CI зелёный"),
+         ("Linux + Windows", "Python, Rust, WebAssembly"),
+         ("4",       "отчёта открыть в браузере")]
 top, bot, gap = 288, 452, 18
 cw = (W - 2 * PAD - gap * (len(stats) - 1)) / len(stats)
 for i, (num, label) in enumerate(stats):
