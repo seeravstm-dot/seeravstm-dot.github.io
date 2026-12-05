@@ -8,6 +8,17 @@
 <meta property="og:title" content="Matvey Karyakin — Python / Go backend">
 <meta property="og:description" content="Parsers that survive being killed, payment flows that survive being delivered twice, services that survive their provider going down.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://seeravstm-dot.github.io/portfolio/">
+<meta property="og:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matvey Karyakin — Python / Go backend: 9 repositories, 632 tests, CI green on Linux and Windows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matvey Karyakin — Python / Go backend">
+<meta name="twitter:description" content="Nine open repositories, 632 tests green on Linux and Windows, three reports you can open in the browser.">
+<meta name="twitter:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://seeravstm-dot.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙</text></svg>">
 <style>
   :root {
@@ -92,6 +103,17 @@
   .chip { font-family: var(--mono); font-size: 13px; background: var(--panel);
           border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; color: var(--muted); }
 
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+          padding: 9px 14px; font-size: 13px; color: var(--muted); }
+  .fact b { color: var(--accent); font-family: var(--mono); font-size: 15px; margin-right: 5px; }
+  .reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+             gap: 10px; margin-top: 14px; }
+  .report { display: block; background: var(--panel); border: 1px solid var(--accent-dim);
+            border-radius: 10px; padding: 13px 16px; }
+  .report:hover { background: rgba(46,160,67,.10); border-color: var(--accent); text-decoration: none; }
+  .report b { display: block; color: var(--accent); font-family: var(--mono); font-size: 14px; }
+  .report span { color: var(--muted); font-size: 13px; }
   footer { padding: 32px 0 60px; color: var(--dim); font-size: 14px; }
 
   @media (max-width: 600px) {
@@ -130,6 +152,32 @@
     <a href="#code"><span class="ru">Код</span><span class="en">Code</span></a>
     <a href="#work"><span class="ru">Коммерческие проекты</span><span class="en">Client work</span></a>
   </div>
+
+  <div class="facts">
+    <div class="fact"><b>9</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
+    <div class="fact"><b>632</b><span class="ru">теста, CI зелёный</span><span class="en">tests, CI green</span></div>
+    <div class="fact"><b>Linux + Windows</b><span class="ru">Python 3.11 · 3.12 · 3.13</span><span class="en">Python 3.11 · 3.12 · 3.13</span></div>
+    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у пяти из девяти</span><span class="en">dependencies in five of the nine</span></div>
+  </div>
+
+  <div class="reports">
+    <a class="report" href="demo/scopeproof.html">
+      <b>scopeproof</b>
+      <span class="ru">Допработы без согласованного объёма →</span>
+      <span class="en">Work beyond the approved scope →</span></a>
+    <a class="report" href="demo/usageledger.html">
+      <b>usageledger</b>
+      <span class="ru">Расхождения потребления и счетов →</span>
+      <span class="en">Usage against the invoices →</span></a>
+    <a class="report" href="demo/lotlens.html">
+      <b>lotlens</b>
+      <span class="ru">Куда ушла дефектная партия →</span>
+      <span class="en">Where the suspect lot went →</span></a>
+  </div>
+  <p class="sub" style="margin:12px 0 0;font-size:13px">
+    <span class="ru">Готовые отчёты — открываются в браузере, без установки. Данные синтетические, считает их код из репозиториев.</span>
+    <span class="en">Generated reports that open in the browser, nothing to install. Synthetic data, produced by the code in those repositories.</span>
+  </p>
 </header>
 
 <section id="code">
