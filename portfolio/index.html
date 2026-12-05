@@ -70,6 +70,10 @@
           border-left: 2px solid var(--accent-dim); border-radius: 0 6px 6px 0; font-size: 14px; }
   .look b { color: var(--text); }
   .run { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-top: 10px; }
+  .demo { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+          border: 1px solid var(--accent-dim); color: var(--accent); background: rgba(46,160,67,.08);
+          padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  .demo:hover { background: rgba(46,160,67,.18); border-color: var(--accent); text-decoration: none; }
 
   /* ---------- client work ---------- */
   .work { border-left: 2px solid var(--line); padding: 2px 0 2px 18px; margin-bottom: 22px; }
@@ -131,10 +135,14 @@
 <section id="code">
   <h2><span class="ru">Открытый код</span><span class="en">Open source</span></h2>
   <p class="sub">
-    <span class="ru">Каждый запускается одной командой <code>docker compose up</code> — без ключей,
-      без аккаунтов и без обращения к чужим сайтам. Демо работает офлайн и печатает, что сделало.</span>
-    <span class="en">Each one runs with <code>docker compose up</code> — no API key, no account,
-      no access to anyone else's site. The demo runs offline and prints what it did.</span>
+    <span class="ru">Каждый запускается одной командой — <code>docker compose up</code> там, где нужны
+      сервисы, и просто <code>python -m …</code> там, где хватает стандартной библиотеки. Без ключей,
+      без аккаунтов и без обращения к чужим сайтам: демо работает офлайн и печатает, что сделало.
+      У трёх последних отчёт можно открыть прямо здесь.</span>
+    <span class="en">Each one runs with a single command — <code>docker compose up</code> where services
+      are needed, plain <code>python -m …</code> where the standard library is enough. No API key, no
+      account, no access to anyone else's site: the demo runs offline and prints what it did.
+      The last three render a report you can open right here.</span>
   </p>
 
   <div class="card">
@@ -330,6 +338,125 @@
         <code>os._exit</code>. Committed state has to survive and the in-flight write has to vanish.
         The whole design rests on that, so it is tested rather than assumed.</span>
     </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/scopeproof">scopeproof</a></h3>
+      <span class="tests">13 tests + UI · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">Работы на объекте выполнены — какие из них оказались вне согласованного объёма.
+        Сводит базовую ведомость, полевые акты, редакции допработ и журнал решений на дату среза.</span>
+      <span class="en">The work on site is done — which of it fell outside the approved scope. It
+        reconciles the baseline bill of quantities, field records, change-order revisions and the
+        approval log as of a cut-off date.</span>
+    </p>
+    <div class="look">
+      <b>scopeproof/core.py</b> —
+      <span class="ru">позиция превращается в деньги, только если доказательства непротиворечивы.
+        Дубль с тем же содержимым схлопывается, другая строка под тем же ключом блокирует позицию,
+        а акт без ссылки на документ уходит на разбор, а не тихо выпадает из суммы. Объёмы в тысячных
+        доли единицы, деньги в копейках — ни одного float во всём расчёте.</span>
+      <span class="en">an item is only turned into money when the evidence behind it is unambiguous.
+        A duplicate row with the same content collapses, a different row under the same key blocks the
+        item, and a field record with no document reference goes to review rather than quietly dropping
+        out of the total. Quantities are thousandths and money is minor units — not one float anywhere.</span>
+      <br><br>
+      <b>256 000 строк, 24 000 позиций</b> —
+      <span class="ru">12 000 без покрытия, 4 000 покрыты, 8 000 на ручную проверку. Независимая формула
+        и полный повтор прогона дают тот же отчёт до байта — бенчмарк проверяет это сам и падает, если нет.
+        Два записанных прогона на разном железе: счётчики совпадают, расходятся только секунды.</span>
+      <span class="en">12 000 uncovered, 4 000 covered, 8 000 sent to manual review. A closed-form oracle
+        and a complete replay produce the same report down to the byte — the benchmark asserts it and
+        fails if it slips. Two recorded runs on different hardware: identical counts, only the seconds differ.</span>
+      <br><br>
+      <b>verify</b> —
+      <span class="ru">пакет по позиции хранит SHA-256 исходных файлов и пересобирается из них заново.
+        В README прямо сказано, чего хэш <i>не</i> доказывает: ни авторства, ни подписи, ни юридической силы.</span>
+      <span class="en">an evidence pack carries the SHA-256 of the source files and is rebuilt from them
+        on verification. The README states plainly what a hash does <i>not</i> prove: not authorship,
+        not a signature, not legal admissibility.</span>
+    </div>
+    <a class="demo" href="demo/scopeproof.html">
+      <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/usageledger">usageledger</a></h3>
+      <span class="tests">16 tests · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">Услуга оказана — попала ли она в счёт и по той ли ставке. Сверяет события
+        потребления, историю тарифов и выгрузку строк счетов за закрытый месяц.</span>
+      <span class="en">The service was delivered — did it reach the invoice, and at the right rate?
+        It reconciles metering events, rate history and an export of invoice lines for a closed month.</span>
+    </p>
+    <div class="look">
+      <b>usageledger/reconcile.py</b> —
+      <span class="ru">ставка берётся та, что действовала <i>в день события</i>, а не последняя в файле.
+        Повторная доставка той же строки не начисляет второй раз; вторая, отдельная строка на то же
+        событие остаётся в доказательствах с пометкой на разбор, а не объявляется дублем автоматически.
+        Недоначисление и переначисление считаются раздельно и никогда не взаимозачитываются, валюты
+        не складываются между собой.</span>
+      <span class="en">the rate is the revision in force <i>on the day of the event</i>, not the latest
+        one on file. A redelivered line with the same id charges once; a second, distinct line for the
+        same event stays in the evidence flagged for review instead of being declared a double charge.
+        Under- and over-billing are counted separately and never netted, and currencies are never summed.</span>
+      <br><br>
+      <b>300 000 событий, 300 001 строка счёта</b> —
+      <span class="ru">150 001 расхождение с доказательством по каждому. 30 000 точных повторов строк
+        не создали ни одной записи, а повтор всех 300 000 событий после переоткрытия базы дал ноль
+        вставок. Независимый расчёт совпал с результатом сверки.</span>
+      <span class="en">150 001 findings, each with its own evidence. 30 000 exact line replays created
+        nothing, and replaying all 300 000 events after reopening the database inserted zero rows.
+        An independent calculation matched the reconciliation.</span>
+      <br><br>
+      <b>usageledger/core.py</b> —
+      <span class="ru">запись, пришедшая под известным ID с другим содержимым, обрывает весь этот импорт,
+        а не переписывает то, что уже известно. Выгрузка либо загружается целиком, либо не загружается.</span>
+      <span class="en">a record arriving under a known id with different content aborts that whole import
+        rather than overwriting what is already known. An export loads completely or not at all.</span>
+    </div>
+    <a class="demo" href="demo/usageledger.html">
+      <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/lotlens">lotlens</a></h3>
+      <span class="tests">13 tests · 0 deps</span>
+    </div>
+    <p>
+      <span class="ru">На производстве подозрительная партия компонентов — какие готовые экземпляры она
+        могла затронуть. Подтверждённая связь, пробел в данных и «связи не видно» — три разные категории,
+        которые никогда не смешиваются в одну цифру.</span>
+      <span class="en">A suspect component lot on the line — which finished units could it have reached?
+        A confirmed link, a gap in the data and “no link observed” are three separate categories that
+        are never collapsed into one number.</span>
+    </p>
+    <div class="look">
+      <b>lotlens/core.py</b> —
+      <span class="ru">один обход в ширину собирает потомков подозрительной партии, отдельный
+        multi-source обход разносит метки неполной родословной. Ромб считается один раз: изделие,
+        до которого ведут два пути, — это одно изделие, а не два. «Связь не найдена» сформулировано
+        как свойство снимка, а не как разрешение на отгрузку, и так же написано в отчёте.</span>
+      <span class="en">one breadth-first pass collects the descendants of the suspect lot, a separate
+        multi-source pass propagates the incomplete-lineage markers. A diamond counts once: a unit
+        reachable by two paths is one unit, not two. “No link observed” is stated as a property of the
+        snapshot rather than permission to ship — and the report says so too.</span>
+      <br><br>
+      <b>400 000 экземпляров, 407 144 узла, 409 000 связей</b> —
+      <span class="ru">18 200 подтверждённых, из них 3 640 уже отгружены; 14 300 требуют проверки данных;
+        367 500 без видимой связи. Независимая формула генератора и результат обхода совпали — расхождение
+        роняет прогон. Два записанных прогона на разном железе, счётчики одинаковые.</span>
+      <span class="en">18 200 confirmed, of which 3 640 have already shipped; 14 300 need their lineage
+        checked; 367 500 with no observed link. A closed-form oracle and the traversal agreed — a mismatch
+        aborts the run. Two recorded runs on different hardware, identical counts.</span>
+    </div>
+    <a class="demo" href="demo/lotlens.html">
+      <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
   </div>
 </section>
 
