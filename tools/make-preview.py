@@ -75,10 +75,10 @@ d.text((PAD, y), part1, font=f_r, fill=MUTED)
 d.text((PAD + d.textlength(part1, font=f_r), y), part2, font=f_b, fill=TEXT)
 
 # --- stat cards -----------------------------------------------------------
-stats = [("10",      "открытых репозиториев"),
-         ("638",     "тестов, CI зелёный"),
+stats = [("11",      "открытых репозиториев"),
+         ("661",     "тест, CI зелёный"),
          ("Linux + Windows", "Python, Rust, WebAssembly"),
-         ("4",       "отчёта открыть в браузере")]
+         ("5",       "отчётов открыть в браузере")]
 top, bot, gap = 288, 452, 18
 cw = (W - 2 * PAD - gap * (len(stats) - 1)) / len(stats)
 for i, (num, label) in enumerate(stats):

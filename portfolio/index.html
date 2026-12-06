@@ -154,10 +154,10 @@
   </div>
 
   <div class="facts">
-    <div class="fact"><b>10</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
-    <div class="fact"><b>638</b><span class="ru">тестов, CI зелёный</span><span class="en">tests, CI green</span></div>
+    <div class="fact"><b>11</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
+    <div class="fact"><b>661</b><span class="ru">тест, CI зелёный</span><span class="en">tests, CI green</span></div>
     <div class="fact"><b>Linux + Windows</b><span class="ru">Python 3.11 · 3.12 · 3.13</span><span class="en">Python 3.11 · 3.12 · 3.13</span></div>
-    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из десяти</span><span class="en">dependencies in six of the ten</span></div>
+    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из одиннадцати</span><span class="en">dependencies in six of the eleven</span></div>
   </div>
 
   <div class="reports">
@@ -177,10 +177,14 @@
       <b>voxel-delta</b>
       <span class="ru">Что изменилось между 3D-съёмками →</span>
       <span class="en">What changed between two 3D scans →</span></a>
+    <a class="report" href="demo/factory-power-planner.html">
+      <b>factory-power-planner</b>
+      <span class="ru">Смена под лимитом мощности →</span>
+      <span class="en">A shift under a power cap →</span></a>
   </div>
   <p class="sub" style="margin:12px 0 0;font-size:13px">
-    <span class="ru">Открываются в браузере, без установки. Данные синтетические, считает их код из репозиториев; последний считает прямо у вас, на Rust через WebAssembly.</span>
-    <span class="en">They open in the browser with nothing to install. Synthetic data, produced by the code in those repositories; the last one computes in front of you, in Rust via WebAssembly.</span>
+    <span class="ru">Открываются в браузере, без установки. Данные синтетические, считает их код из репозиториев. Скан-диф считает прямо у вас, на Rust через WebAssembly; в планировщике ползунок переключает 37 заранее посчитанных расписаний.</span>
+    <span class="en">They open in the browser with nothing to install. Synthetic data, produced by the code in those repositories. The scan diff computes in front of you, in Rust via WebAssembly; in the planner the slider moves between 37 schedules computed in advance.</span>
   </p>
 </header>
 
@@ -557,6 +561,56 @@
     </div>
     <a class="demo" href="demo/voxeldelta.html">
       <span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/factory-power-planner">factory-power-planner</a></h3>
+      <span class="tests">23 tests · Python + Go</span>
+    </div>
+    <p>
+      <span class="ru">Смена, которая должна уложиться в лимит мощности. Заказы конкурируют за станки
+        и за одни и те же киловатты, а лимит может упасть посреди смены. Планировщик ищет новый план,
+        не трогая операции, которые уже идут.</span>
+      <span class="en">A shift that has to fit under a power cap. Orders compete for machines and for
+        the same kilowatts, and the cap can drop mid-shift. The planner looks for a new schedule while
+        holding already started operations fixed.</span>
+    </p>
+    <div class="look">
+      <b>Проверяющий отдельно от решателя</b> —
+      <span class="ru">верификатор заново выводит всё: порядок операций, пересечения на станке, окна
+        обслуживания, сроки, уже начатые операции и нагрузку в каждом получасовом слоте. Если план
+        его не проходит, <code>solve()</code> бросает исключение, а не возвращает расписание.
+        Ошибка решателя становится падением, а не сменой, по которой работают люди.</span>
+      <span class="en">the verifier re-derives everything: operation order, machine overlap,
+        maintenance windows, deadlines, operations already under way and the load in every half-hour
+        slot. If a plan does not pass it, <code>solve()</code> raises instead of returning the
+        schedule. A solver bug becomes a crash, not a shift people work to.</span>
+      <br><br>
+      <b>5 из 8 → 6 из 8 заказов</b> —
+      <span class="ru">при лимите 110 кВт жадный планировщик укладывает 5 заказов в срок, CP-SAT — 6,
+        пик 108 кВт, ни одного слота выше лимита. Сравнение идёт с жадным планировщиком на тех же
+        ограничениях. Опустите лимит до 20 кВт: одна фоновая нагрузка 24 кВт выше него — демо скажет,
+        что плана нет, и назовёт слот, вместо правдоподобной картинки.</span>
+      <span class="en">under a 110 kW cap a greedy planner gets 5 orders in on time and CP-SAT gets 6,
+        with a 108 kW peak and no slot over the cap. The comparison is against a greedy planner under
+        the same constraints. Drop the cap to 20 kW and the 24 kW background load alone exceeds it:
+        the demo says there is no plan and names the slot, instead of showing a plausible one.</span>
+      <br><br>
+      <b>Цифры из README проверяет CI</b> —
+      <span class="ru">два случая решены до доказанного оптимума и обязаны совпадать на любой машине;
+        три крупных останавливаются по таймеру на 3 с, поэтому у них зафиксированы только статус,
+        база и ноль нарушений. <code>check-claims.py</code> пересчитывает всё это на Linux и Windows.
+        Два полных прогона на разном железе лежат в репозитории, и в одном случае они разошлись —
+        ровно поэтому и сказано, какие цифры прибить нельзя.</span>
+      <span class="en">two cases are solved to a proven optimum and must match on any machine; the
+        three large ones stop on a three-second clock, so only their status, baseline and
+        zero-violation count are pinned. <code>check-claims.py</code> re-derives all of it on Linux
+        and Windows. Two full runs on different hardware are committed, and one case disagrees
+        between them — which is exactly why the README says which numbers cannot be pinned.</span>
+    </div>
+    <a class="demo" href="demo/factory-power-planner.html">
+      <span class="ru">Подвигать лимит →</span><span class="en">Move the cap →</span></a>
   </div>
 </section>
 
