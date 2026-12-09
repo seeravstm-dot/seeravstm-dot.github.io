@@ -75,8 +75,8 @@ d.text((PAD, y), part1, font=f_r, fill=MUTED)
 d.text((PAD + d.textlength(part1, font=f_r), y), part2, font=f_b, fill=TEXT)
 
 # --- stat cards -----------------------------------------------------------
-stats = [("11",      "открытых репозиториев"),
-         ("661",     "тест, CI зелёный"),
+stats = [("12",      "открытых репозиториев"),
+         ("728",     "тестов, CI зелёный"),
          ("Linux + Windows", "Python, Rust, WebAssembly"),
          ("5",       "отчётов открыть в браузере")]
 top, bot, gap = 288, 452, 18

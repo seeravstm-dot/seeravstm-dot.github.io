@@ -154,10 +154,10 @@
   </div>
 
   <div class="facts">
-    <div class="fact"><b>11</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
-    <div class="fact"><b>661</b><span class="ru">тест, CI зелёный</span><span class="en">tests, CI green</span></div>
+    <div class="fact"><b>12</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
+    <div class="fact"><b>728</b><span class="ru">тестов, CI зелёный</span><span class="en">tests, CI green</span></div>
     <div class="fact"><b>Linux + Windows</b><span class="ru">Python 3.11 · 3.12 · 3.13</span><span class="en">Python 3.11 · 3.12 · 3.13</span></div>
-    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из одиннадцати</span><span class="en">dependencies in six of the eleven</span></div>
+    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из двенадцати</span><span class="en">dependencies in six of the twelve</span></div>
   </div>
 
   <div class="reports">
@@ -611,6 +611,44 @@
     </div>
     <a class="demo" href="demo/factory-power-planner.html">
       <span class="ru">Подвигать лимит →</span><span class="en">Move the cap →</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3><a href="https://github.com/seeravstm-dot/unstick">unstick</a></h3>
+      <span class="tests">67 tests · Windows / macOS / Linux</span>
+    </div>
+    <p>
+      <span class="ru">Здесь не кейс, а инструмент. «Файл открыт в другой программе» — а в какой,
+        система не говорит. <code>unstick отчёт.xlsx</code> называет процесс, <code>--kill</code>
+        освобождает файл. Та же команда для порта, который уже занят.</span>
+      <span class="en">Not a case study but a tool. "The file is open in another program" -- and the
+        system will not say which one. <code>unstick report.xlsx</code> names the process and
+        <code>--kill</code> takes the file back. The same command works for a port already in use.</span>
+    </p>
+    <div class="look">
+      <b>Говорит, чего не видит</b> —
+      <span class="ru">каждая система прячет свою половину ответа: Linux покажет чужие открытые
+        файлы только root, macOS так же скрывает владельцев сокетов, а Windows вообще не умеет
+        перечислять хэндлы без драйвера. Поэтому в выводе стоит, <b>сколько процессов осмотреть не
+        удалось</b>: пустой результат и уверенное «никто не держит» — разные ответы.</span>
+      <span class="en">each system hides a different half: Linux names another user's open files
+        only to root, macOS hides socket owners the same way, and Windows cannot enumerate handles
+        at all without a driver. So the output states <b>how many processes could not be
+        inspected</b>: an empty result and a definite "nothing" are not the same answer.</span>
+      <br><br>
+      <b>67 тестов без моков</b> —
+      <span class="ru">каждый поднимает настоящий процесс, который держит настоящий файл или
+        биндит настоящий сокет. Так нашлось то, чего не видно на одной машине: на Windows
+        <code>python.exe</code> внутри venv — лаунчер, и сокет держит не тот процесс, который
+        вернул <code>Popen</code>. CI гоняет набор на трёх системах и Python 3.11-3.13.</span>
+      <span class="en">each one starts a real process that opens a real file or binds a real
+        socket. That caught what a single machine could not: on Windows a virtualenv's
+        <code>python.exe</code> is a launcher, so the process holding the socket is not the one
+        <code>Popen</code> returned. CI runs the suite on all three systems and Python 3.11-3.13.</span>
+    </div>
+    <a class="demo" href="https://github.com/seeravstm-dot/unstick">
+      <span class="ru">Поставить и попробовать →</span><span class="en">Install and try it →</span></a>
   </div>
 </section>
 
