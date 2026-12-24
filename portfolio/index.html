@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matvei Karyakin — Python / Go backend</title>
+<title>Matvei Karyakin - Python / Go backend</title>
 <meta name="description" content="Backend и автоматизация на Python и Go: парсеры, платёжные интеграции, API, self-healing инфраструктура.">
-<meta property="og:title" content="Matvei Karyakin — Python / Go backend">
+<meta property="og:title" content="Matvei Karyakin - Python / Go backend">
 <meta property="og:description" content="Parsers that survive being killed, payment flows that survive being delivered twice, services that survive their provider going down.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seeravstm-dot.github.io/portfolio/">
 <meta property="og:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matvei Karyakin — Python / Go / Rust backend: 10 repositories, 638 tests, CI green on Linux and Windows">
+<meta property="og:image:alt" content="Matvei Karyakin - Python / Go / Rust backend: 22 repositories, 2,107 tests, CI green on Linux and Windows">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matvei Karyakin — Python / Go backend">
-<meta name="twitter:description" content="Ten open repositories, 638 tests green on Linux and Windows, four reports you can open in the browser.">
+<meta name="twitter:title" content="Matvei Karyakin - Python / Go backend">
+<meta name="twitter:description" content="22 open repositories, 2,107 tests green on Linux and Windows, 13 reports you can open in the browser.">
 <meta name="twitter:image" content="https://seeravstm-dot.github.io/portfolio/preview.png">
 <meta name="theme-color" content="#0d1117">
 <link rel="canonical" href="https://seeravstm-dot.github.io/portfolio/">
@@ -86,6 +86,20 @@
           padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; }
   .demo:hover { background: rgba(46,160,67,.18); border-color: var(--accent); text-decoration: none; }
 
+  /* ---------- tools with a picture ---------- */
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+  .tool { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
+          border-radius: 10px; overflow: hidden; }
+  .tool:hover { border-color: var(--dim); }
+  .tool .shot { display: block; aspect-ratio: 5 / 3; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+  .tool .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .tool .in { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+  .tool p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .tool .fact-line { margin: auto 0 0; padding: 9px 12px; background: var(--panel-2); font-size: 13.5px; line-height: 1.5;
+                     border-left: 2px solid var(--accent-dim); border-radius: 0 6px 6px 0; color: var(--text); }
+  .tool .go { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 13px; font-size: 13.5px; font-weight: 600; }
+  .tool .go .live { color: var(--accent); }
+
   /* ---------- client work ---------- */
   .work { border-left: 2px solid var(--line); padding: 2px 0 2px 18px; margin-bottom: 22px; }
   .work h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
@@ -149,15 +163,16 @@
   <div class="links">
     <a href="https://t.me/undkkk" class="primary">Telegram&nbsp;@undkkk</a>
     <a href="https://github.com/seeravstm-dot">GitHub</a>
-    <a href="#code"><span class="ru">Код</span><span class="en">Code</span></a>
+    <a href="#tools"><span class="ru">Инструменты</span><span class="en">Tools</span></a>
+    <a href="#code"><span class="ru">Кейсы</span><span class="en">Case studies</span></a>
     <a href="#work"><span class="ru">Коммерческие проекты</span><span class="en">Client work</span></a>
   </div>
 
   <div class="facts">
-    <div class="fact"><b>12</b><span class="ru">открытых репозиториев</span><span class="en">open repositories</span></div>
-    <div class="fact"><b>728</b><span class="ru">тестов, CI зелёный</span><span class="en">tests, CI green</span></div>
+    <div class="fact"><b>22</b><span class="ru">открытых репозитория</span><span class="en">open repositories</span></div>
+    <div class="fact"><b>2 107</b><span class="ru">тестов, CI зелёный</span><span class="en">tests, CI green</span></div>
     <div class="fact"><b>Linux + Windows</b><span class="ru">Python 3.11 · 3.12 · 3.13</span><span class="en">Python 3.11 · 3.12 · 3.13</span></div>
-    <div class="fact"><b>0</b><span class="ru">внешних зависимостей у шести из двенадцати</span><span class="en">dependencies in six of the twelve</span></div>
+    <div class="fact"><b>13</b><span class="ru">отчётов открываются в браузере</span><span class="en">reports open in the browser</span></div>
   </div>
 
   <div class="reports">
@@ -188,17 +203,157 @@
   </p>
 </header>
 
-<section id="code">
-  <h2><span class="ru">Открытый код</span><span class="en">Open source</span></h2>
+<section id="tools">
+  <h2><span class="ru">Инструменты</span><span class="en">Tools</span></h2>
   <p class="sub">
-    <span class="ru">Каждый запускается одной командой — <code>docker compose up</code> там, где нужны
+    <span class="ru">Десять программ для командной строки. У каждой есть демо, которое работает без
+      ключей и аккаунтов, а цифра на карточке - из измерения, описанного в README. Восемь отчётов
+      можно открыть прямо здесь: их сделали сами программы.</span>
+    <span class="en">Ten command line programs. Each has a demo that needs no key and no account, and the
+      number on the card comes from a measurement described in its README. Eight reports open right
+      here, exactly as the programs wrote them.</span>
+  </p>
+  <div class="tools">
+    <article class="tool">
+      <a class="shot" href="https://github.com/seeravstm-dot/apiscout"><img src="img/apiscout.webp" width="840" height="504" loading="lazy" alt="apiscout: its demo"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/apiscout">apiscout</a></h3><span class="tests">74 tests</span></div>
+        <p><span class="ru">Даёшь страницу и значение, которое на ней видно. Он находит скрытый запрос, из которого оно пришло, отрезает от него всё лишнее и пишет готовый парсер.</span>
+          <span class="en">Give it a page and a value you can see on it. It finds the hidden request behind the value, cuts away what the server does not need, and writes the scraper.</span></p>
+        <div class="fact-line"><span class="ru">10 пробных запросов, из 17 частей запроса нужной оказалась одна, собрано 137 записей из 137.</span>
+          <span class="en">10 probe requests, one of 17 request parts turned out to matter, 137 of 137 records collected.</span></div>
+        <div class="go">
+        <a href="https://github.com/seeravstm-dot/apiscout"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/selfmend.html"><img src="img/selfmend.webp" width="840" height="504" loading="lazy" alt="selfmend: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/selfmend">selfmend</a></h3><span class="tests">94 tests</span></div>
+        <p><span class="ru">Парсер, который после редизайна сайта сам чинит свои селекторы. Опирается на то, что собрал вчера, а если не уверен - отказывается, а не пишет в базу чужие цены.</span>
+          <span class="en">A scraper that repairs its own selectors after a redesign. It goes by what it collected yesterday, and when it is not sure it refuses instead of storing the wrong prices.</span></p>
+        <div class="fact-line"><span class="ru">IMDb Top 250 до и после редизайна: 1000 значений из 1000. На 60 страницах без изменений - ни одной ложной тревоги.</span>
+          <span class="en">IMDb Top 250 before and after its redesign: 1000 of 1000 values. On 60 pages that had not changed: no false alarm.</span></div>
+        <div class="go">
+        <a class="live" href="demo/selfmend.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/selfmend"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/crawlmap.html"><img src="img/crawlmap.webp" width="840" height="504" loading="lazy" alt="crawlmap: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/crawlmap">crawlmap</a></h3><span class="tests">90 tests</span></div>
+        <p><span class="ru">Вежливый обход сайта: сам подбирает скорость под сервер, находит битые ссылки, цепочки редиректов и страницы-сироты и рисует сайт картой.</span>
+          <span class="en">A polite crawler. It finds the speed the server can take, reports broken links, redirect chains and orphans, and draws the site as a map.</span></p>
+        <div class="fact-line"><span class="ru">23 правила, 20 подложенных ошибок из 20 найдены. Настоящий сайт на 600 страниц - за 41 секунду.</span>
+          <span class="en">23 rules, 20 of 20 planted flaws found. A real site of 600 pages takes 41 seconds.</span></div>
+        <div class="go">
+        <a class="live" href="demo/crawlmap.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/crawlmap"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/groundcheck.html"><img src="img/groundcheck.webp" width="840" height="504" loading="lazy" alt="groundcheck: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/groundcheck">groundcheck</a></h3><span class="tests">194 tests</span></div>
+        <p><span class="ru">Сверяет каждое число в отчёте с данными. Рядом с неверным ставит правильное, строки, из которых оно получилось, и причину: "это за 2024", "это медиана". И исправляет файл.</span>
+          <span class="en">Checks every number in a report against the data. Next to a wrong one it puts the right one, the rows behind it and the reason: "this is 2024", "this is the median". Then it corrects the file.</span></p>
+        <div class="fact-line"><span class="ru">80 сгенерированных отчётов, 560 подложенных ошибок: найдено 557, ложных тревог 0.</span>
+          <span class="en">80 generated reports with 560 planted mistakes: 557 reported, no false alarm.</span></div>
+        <div class="go">
+        <a class="live" href="demo/groundcheck.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/groundcheck"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/driftgate.html"><img src="img/driftgate.webp" width="840" height="504" loading="lazy" alt="driftgate: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/driftgate">driftgate</a></h3><span class="tests">112 tests</span></div>
+        <p><span class="ru">Останавливает испорченные файлы на входе и говорит, что случилось: "каждое значение в 100 раз больше там, где магазин PL". Что нормально, узнаёт по вашим же файлам.</span>
+          <span class="en">Stops bad data files at the door and says what happened: "every value is 100 times larger where shop is PL". It learns what is normal from your own files.</span></p>
+        <div class="fact-line"><span class="ru">120 дней настоящих авиарейсов: 5 тревог. У обычного индекса PSI на тех же днях - 76.</span>
+          <span class="en">120 days of real flights: 5 alarms. The usual PSI score raises 76 on the same days.</span></div>
+        <div class="go">
+        <a class="live" href="demo/driftgate.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/driftgate"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/domainscope.html"><img src="img/domainscope.webp" width="840" height="504" loading="lazy" alt="domainscope: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/domainscope">domainscope</a></h3><span class="tests">351 tests</span></div>
+        <p><span class="ru">Показывает, что посторонний может сделать с доменом: подделать письмо, забрать поддомен, встать между сайтом и посетителем. И даёт готовые DNS-записи, которые это закрывают.</span>
+          <span class="en">Shows what a stranger could do with a domain: forge its mail, take over a subdomain, get between the site and its visitors. And hands you the DNS records that stop it.</span></p>
+        <div class="fact-line"><span class="ru">Официальный набор тестов SPF: 203 из 203. 1 000 популярных доменов: 4 484 вердикта из 4 486 совпали с pyspf.</span>
+          <span class="en">Official SPF test suite: 203 of 203. The 1,000 most popular domains: 4,484 of 4,486 verdicts same as pyspf.</span></div>
+        <div class="go">
+        <a class="live" href="demo/domainscope.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/domainscope"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/locklint.html"><img src="img/locklint.webp" width="840" height="504" loading="lazy" alt="locklint: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/locklint">locklint</a></h3><span class="tests">251 tests</span></div>
+        <p><span class="ru">Находит миграции Postgres, которые остановят приложение, показывает, кто и чего будет ждать, и переписывает их так, чтобы не ждал никто.</span>
+          <span class="en">Finds Postgres migrations that would block the application, shows who would wait for what, and rewrites them so that nobody has to.</span></p>
+        <div class="fact-line"><span class="ru">244 миграции Mattermost: 623 предсказания из 623 совпали с настоящим сервером. Проверено на Postgres 12-18.</span>
+          <span class="en">244 migrations of Mattermost: 623 of 623 predictions match a real server. Tested on Postgres 12 to 18.</span></div>
+        <div class="go">
+        <a class="live" href="demo/locklint.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/locklint"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="https://github.com/seeravstm-dot/pulseboard"><img src="img/pulseboard.webp" width="840" height="504" loading="lazy" alt="pulseboard: its demo"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/pulseboard">pulseboard</a></h3><span class="tests">83 tests</span></div>
+        <p><span class="ru">Живой дашборд для событий, которые приходят поздно, дважды и не по порядку. Опоздавшее событие исправляет прошлое на всех открытых экранах.</span>
+          <span class="en">A live dashboard for events that arrive late, twice and out of order. A late event corrects the past on every open screen.</span></p>
+        <div class="fact-line"><span class="ru">65 054 события, сервер убит трижды: потеряно 0, посчитано дважды 0. Около 25 000 событий в секунду.</span>
+          <span class="en">65,054 events and a server killed three times: 0 lost, 0 counted twice. About 25,000 events per second.</span></div>
+        <div class="go">
+        <a href="https://github.com/seeravstm-dot/pulseboard"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/testradius.html"><img src="img/testradius.webp" width="840" height="504" loading="lazy" alt="testradius: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/testradius">testradius</a></h3><span class="tests">58 tests</span></div>
+        <p><span class="ru">Запускает только те тесты, до которых достаёт правка, и показывает цепочку импортов, которая это доказывает. Сам ломает код, чтобы проверить, что ничего не пропустил.</span>
+          <span class="en">Runs only the tests a change can reach, and shows the import chain that proves it. It breaks the code on purpose to check that nothing was missed.</span></p>
+        <div class="fact-line"><span class="ru">78 поломок в structlog и click: пойманы все 78.</span>
+          <span class="en">78 breakages planted in structlog and click: all 78 caught.</span></div>
+        <div class="go">
+        <a class="live" href="demo/testradius.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/testradius"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+    <article class="tool">
+      <a class="shot" href="demo/logsift.html"><img src="img/logsift.webp" width="840" height="504" loading="lazy" alt="logsift: its report"></a>
+      <div class="in">
+        <div class="card-head"><h3><a href="https://github.com/seeravstm-dot/logsift">logsift</a></h3><span class="tests">72 tests</span></div>
+        <p><span class="ru">Сворачивает миллион строк лога в несколько десятков шаблонов и показывает, что нового появилось после выкладки, а что пропало.</span>
+          <span class="en">Collapses a million log lines into a few dozen templates and shows what a deploy added to them, and what went missing.</span></p>
+        <div class="fact-line"><span class="ru">Около 60 000 строк в секунду. Без настройки формата, индекса и сервера.</span>
+          <span class="en">About 60,000 lines per second. No format to configure, no index, no server.</span></div>
+        <div class="go">
+        <a class="live" href="demo/logsift.html"><span class="ru">Открыть отчёт →</span><span class="en">Open the report →</span></a>
+        <a href="https://github.com/seeravstm-dot/logsift"><span class="ru">Код и README →</span><span class="en">Code and README →</span></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="code">
+  <h2><span class="ru">Кейсы с открытым кодом</span><span class="en">Open source case studies</span></h2>
+  <p class="sub">
+    <span class="ru">Каждый запускается одной командой - <code>docker compose up</code> там, где нужны
       сервисы, и просто <code>python -m …</code> там, где хватает стандартной библиотеки. Без ключей,
-      без аккаунтов и без обращения к чужим сайтам: демо работает офлайн и печатает, что сделало.
-      У трёх последних отчёт можно открыть прямо здесь.</span>
-    <span class="en">Each one runs with a single command — <code>docker compose up</code> where services
+      без аккаунтов и без обращения к чужим сайтам: демо работает офлайн и печатает, что сделало.</span>
+    <span class="en">Each one runs with a single command - <code>docker compose up</code> where services
       are needed, plain <code>python -m …</code> where the standard library is enough. No API key, no
-      account, no access to anyone else's site: the demo runs offline and prints what it did.
-      The last three render a report you can open right here.</span>
+      account, no access to anyone else's site: the demo runs offline and prints what it did.</span>
   </p>
 
   <div class="card">
@@ -213,17 +368,17 @@
         records from a ~194 000-URL industrial parts catalog, where the parsing was never what broke.</span>
     </p>
     <div class="look">
-      <b>parser/queue.py</b> —
-      <span class="ru">воркер держит <i>лизу</i>, а не лок, поэтому смерть воркера и перезагрузка машины —
+      <b>parser/queue.py</b> -
+      <span class="ru">воркер держит <i>лизу</i>, а не лок, поэтому смерть воркера и перезагрузка машины -
         одно и то же событие. Попытки считаются в момент взятия задачи, так что URL, роняющий воркер,
         исчерпает лимит, а не зациклится.</span>
       <span class="en">a worker holds a <i>lease</i>, not a lock, so a dead worker and a reboot are the
         same event. Attempts count at claim time, so a URL that crashes its worker runs out of attempts
         instead of looping forever.</span>
       <br><br>
-      <b>parser/browser.py</b> —
+      <b>parser/browser.py</b> -
       <span class="ru">429 у одного воркера остужает хост для всех. Мягкий cookie-гейт разобран отдельно:
-        ответ, который тебя блокирует, в нём же выдаёт пропуск — немедленный повтор ускорил демо-обход
+        ответ, который тебя блокирует, в нём же выдаёт пропуск - немедленный повтор ускорил демо-обход
         с 64,7 с до 5,9 с.</span>
       <span class="en">a 429 seen by one worker cools down the host for all of them. A soft cookie gate is
         special-cased: the response that blocks you hands you the pass, and retrying at once took the demo
@@ -238,20 +393,20 @@
     </div>
     <p>
       <span class="ru">Telegram-бот с подписками, чей платёжный вебхук переживает четырёхкратную доставку.
-        Провайдеры гарантируют «хотя бы один раз», а не «ровно один».</span>
+        Провайдеры гарантируют "хотя бы один раз", а не "ровно один".</span>
       <span class="en">A Telegram subscription bot whose payment webhook survives being delivered four
         times. Providers guarantee <i>at least once</i>, never exactly once.</span>
     </p>
     <div class="look">
-      <b>payments/webhook.py</b> —
+      <b>payments/webhook.py</b> -
       <span class="ru">пять режимов отказа, на каждый по тесту: повторная доставка, падение процесса между
-        «записали» и «выдали», <code>canceled</code> после <code>succeeded</code>, подменённая сумма,
-        вебхук на неизвестный платёж. Второй пункт — причина, по которой выдача доступа принимает чужую
+        "записали" и "выдали", <code>canceled</code> после <code>succeeded</code>, подменённая сумма,
+        вебхук на неизвестный платёж. Второй пункт - причина, по которой выдача доступа принимает чужую
         транзакцию: есть тест, который роняет процесс посреди выдачи и проверяет, что не закоммичено ничего.</span>
       <span class="en">five failure modes with a test each: the same notification twice, a crash between
-        “recorded” and “applied”, <code>canceled</code> after <code>succeeded</code>, a tampered amount, a
+        "recorded" and "applied", <code>canceled</code> after <code>succeeded</code>, a tampered amount, a
         notification for an unknown payment. The second is why the access grant takes a caller's
-        transaction — a test crashes the process mid-grant and asserts nothing was committed.</span>
+        transaction - a test crashes the process mid-grant and asserts nothing was committed.</span>
     </div>
   </div>
 
@@ -261,21 +416,21 @@
       <span class="tests">169 tests</span>
     </div>
     <p>
-      <span class="ru">Вопрос словами — строки в ответ, с проверкой сгенерированного SQL до выполнения.</span>
-      <span class="en">Ask a question in words, get rows back — with the generated SQL checked before it runs.</span>
+      <span class="ru">Вопрос словами - строки в ответ, с проверкой сгенерированного SQL до выполнения.</span>
+      <span class="en">Ask a question in words, get rows back - with the generated SQL checked before it runs.</span>
     </p>
     <div class="look">
-      <b>app/security/sql_guard.py</b> —
+      <b>app/security/sql_guard.py</b> -
       <span class="ru">и в модуле прямо сказано, что это <i>вторая</i> линия обороны, а не первая. Ловит
-        <code>WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x</code> — валидный PostgreSQL и
+        <code>WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x</code> - валидный PostgreSQL и
         реальный способ обойти проверку, читающую только первое слово.</span>
       <span class="en">and the module is explicit that it is the <i>second</i> line of defence, not the
         first. It catches <code>WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x</code>, valid
         PostgreSQL and a real way past a check that reads only the first word.</span>
       <br><br>
-      <b>app/providers/fallback.py</b> —
+      <b>app/providers/fallback.py</b> -
       <span class="ru">таймаут повторяем, отклонённый ключ нет; circuit breaker не может намертво заглушить
-        сервис — если открыты все, пробуются всё равно все.</span>
+        сервис - если открыты все, пробуются всё равно все.</span>
       <span class="en">a timeout is retried, a rejected key is not, and the circuit breaker cannot deadlock
         the service: if every breaker is open, every provider is tried anyway.</span>
     </div>
@@ -292,12 +447,12 @@
         а что происходит, когда она предлагает что-то другое.</span>
       <span class="en">A watchdog that notices a stack is broken, works out why, fixes it, then checks
         whether the fix worked. The interesting question is not how to make a model suggest
-        <code>docker restart</code> — it is what happens when it suggests something else.</span>
+        <code>docker restart</code> - it is what happens when it suggests something else.</span>
     </p>
     <div class="look">
-      <b>agent/actions.py</b> —
+      <b>agent/actions.py</b> -
       <span class="ru">модель выбирает <i>имя из списка</i> и никогда не передаёт команду, поэтому
-        санировать нечего. Действия — заранее собранные векторы аргументов, <code>shell=False</code>,
+        санировать нечего. Действия - заранее собранные векторы аргументов, <code>shell=False</code>,
         параметры сверяются с белым списком точно: <code>container="web; rm -rf /"</code> отклоняется,
         а не экранируется. 24 враждебных входа в тестах, и каждый раз выполнено ноль команд.</span>
       <span class="en">the model picks a <i>name from a list</i> and never supplies a command, so there is
@@ -305,12 +460,12 @@
         parameters must match an allowlist exactly: <code>container="web; rm -rf /"</code> is rejected,
         not escaped. 24 hostile inputs in the tests, zero commands executed each time.</span>
       <br><br>
-      <b>agent/runner.py</b> —
-      <span class="ru">после действия идёт повторная проба: <code>docker exec</code> с кодом 0 — не
+      <b>agent/runner.py</b> -
+      <span class="ru">после действия идёт повторная проба: <code>docker exec</code> с кодом 0 - не
         выздоровление, выздоровление это HTTP 200. После трёх неудач по одному инциденту перестаёт
         действовать, потому что цикл перезапусков превращает деградацию в полный отказ.</span>
       <span class="en">it probes again after acting: <code>docker exec</code> exiting 0 is not recovery,
-        HTTP 200 is. After three failed attempts on one incident it stops acting — a restart loop turns a
+        HTTP 200 is. After three failed attempts on one incident it stops acting - a restart loop turns a
         degraded service into a dead one.</span>
     </div>
   </div>
@@ -328,15 +483,15 @@
         arrives twice does its work once. Standard library only.</span>
     </p>
     <div class="look">
-      <b>seatqueue.py</b> —
+      <b>seatqueue.py</b> -
       <span class="ru">прогон на 120 группах: 30 000 заявок, 4 200 повторов, 1 200 отмен.
-        Записанных ровно 2 400 — по 20 на группу, ни одного лишнего места; отмен и повышений
+        Записанных ровно 2 400 - по 20 на группу, ни одного лишнего места; отмен и повышений
         из очереди поровну. Бенчмарк проверяет это сам и падает, если сходится не всё.</span>
       <span class="en">a run over 120 classes: 30 000 bookings, 4 200 replays, 1 200 cancellations.
-        Exactly 2 400 seats taken — 20 per class, not one extra — and cancellations and promotions
+        Exactly 2 400 seats taken - 20 per class, not one extra - and cancellations and promotions
         match one for one. The benchmark asserts all of it and fails loudly if anything slips.</span>
       <br><br>
-      <b>190 с → 9–13 с</b> —
+      <b>190 с → 9-13 с</b> -
       <span class="ru">дело было не в запросах: 35 400 команд открывали по отдельному соединению,
         и каждый коммит делал fsync. Переиспользование соединений и <code>synchronous=NORMAL</code>
         в режиме WAL. Это размен на долговечность, поэтому он вынесен в параметр, а не вшит.</span>
@@ -345,7 +500,7 @@
         <code>synchronous=NORMAL</code> in WAL mode. That is a durability trade-off, so it is a
         parameter rather than a decision made for you.</span>
       <br><br>
-      <b>CI на Windows</b> —
+      <b>CI на Windows</b> -
       <span class="ru">все три найденных бага были из тех, что видны только там, где открытый файл
         нельзя удалить. На одном Linux не нашёлся бы ни один.</span>
       <span class="en">all three bugs found here were the kind that only appear where an open file
@@ -359,15 +514,15 @@
     </div>
     <p>
       <span class="ru">Сверка отправлений между CRM, складом и перевозчиком. Показывает случаи
-        вроде «CRM отменила заказ, а перевозчик его доставил», и по каждому видно, на чём основан
+        вроде "CRM отменила заказ, а перевозчик его доставил", и по каждому видно, на чём основан
         статус и какие отправления просрочены.</span>
       <span class="en">Shipment reconciliation across CRM, warehouse and carrier feeds. It surfaces
         cases like "the CRM cancelled the order and the carrier delivered it", and for each one shows
         what the status rests on and which shipments are overdue.</span>
     </p>
     <div class="look">
-      <b>dispatchmesh/store.py</b> —
-      <span class="ru">журнал событий — источник истины, состояние из него выводится и может быть
+      <b>dispatchmesh/store.py</b> -
+      <span class="ru">журнал событий - источник истины, состояние из него выводится и может быть
         пересобрано. Повтор с тем же содержимым считается дублем, а попытка переиспользовать
         идентификатор с другими данными уходит в карантин, а не затирает известное. Голова источника
         двигается только вперёд, поэтому опоздавшее событие не тянет отправление назад.</span>
@@ -376,19 +531,19 @@
         duplicate; reusing an id with different content goes to quarantine instead of overwriting
         what is known. Heads only move forward, so a late event cannot drag a shipment backwards.</span>
       <br><br>
-      <b>500 000 отправлений, 2 млн событий</b> —
+      <b>500 000 отправлений, 2 млн событий</b> -
       <span class="ru">1 025 000 повторов не создали ни одной записи, 500 конфликтов в карантине,
         аудит журнала и проекций чист во всех 8 разделах. Бенчмарк проверяет это сам и падает,
-        если хоть что-то не сошлось. Два записанных прогона на разном железе: 46 с и 141 с —
+        если хоть что-то не сошлось. Два записанных прогона на разном железе: 46 с и 141 с -
         счётчики одинаковые, разница только в диске.</span>
       <span class="en">1 025 000 replays created nothing, 500 conflicts quarantined, and the audit of
         journal against projections is clean across all 8 shards. The benchmark asserts all of it and
         fails if anything slips. Two recorded runs on different hardware, 46 s and 141 s: identical
         counts, and the spread is the disk.</span>
       <br><br>
-      <b>Тест с убитым процессом</b> —
+      <b>Тест с убитым процессом</b> -
       <span class="ru">дочерний процесс открывает транзакцию и завершается через <code>os._exit</code>.
-        Зафиксированное обязано уцелеть, незавершённое — исчезнуть. На этом держится весь замысел,
+        Зафиксированное обязано уцелеть, незавершённое - исчезнуть. На этом держится весь замысел,
         поэтому это проверяется, а не предполагается.</span>
       <span class="en">a child process opens a write transaction and exits through
         <code>os._exit</code>. Committed state has to survive and the in-flight write has to vanish.
@@ -402,32 +557,32 @@
       <span class="tests">13 tests + UI · 0 deps</span>
     </div>
     <p>
-      <span class="ru">Работы на объекте выполнены — какие из них оказались вне согласованного объёма.
+      <span class="ru">Работы на объекте выполнены - какие из них оказались вне согласованного объёма.
         Сводит базовую ведомость, полевые акты, редакции допработ и журнал решений на дату среза.</span>
-      <span class="en">The work on site is done — which of it fell outside the approved scope. It
+      <span class="en">The work on site is done - which of it fell outside the approved scope. It
         reconciles the baseline bill of quantities, field records, change-order revisions and the
         approval log as of a cut-off date.</span>
     </p>
     <div class="look">
-      <b>scopeproof/core.py</b> —
+      <b>scopeproof/core.py</b> -
       <span class="ru">позиция превращается в деньги, только если доказательства непротиворечивы.
         Дубль с тем же содержимым схлопывается, другая строка под тем же ключом блокирует позицию,
         а акт без ссылки на документ уходит на разбор, а не тихо выпадает из суммы. Объёмы в тысячных
-        доли единицы, деньги в копейках — ни одного float во всём расчёте.</span>
+        доли единицы, деньги в копейках - ни одного float во всём расчёте.</span>
       <span class="en">an item is only turned into money when the evidence behind it is unambiguous.
         A duplicate row with the same content collapses, a different row under the same key blocks the
         item, and a field record with no document reference goes to review rather than quietly dropping
-        out of the total. Quantities are thousandths and money is minor units — not one float anywhere.</span>
+        out of the total. Quantities are thousandths and money is minor units - not one float anywhere.</span>
       <br><br>
-      <b>256 000 строк, 24 000 позиций</b> —
+      <b>256 000 строк, 24 000 позиций</b> -
       <span class="ru">12 000 без покрытия, 4 000 покрыты, 8 000 на ручную проверку. Независимая формула
-        и полный повтор прогона дают тот же отчёт до байта — бенчмарк проверяет это сам и падает, если нет.
+        и полный повтор прогона дают тот же отчёт до байта - бенчмарк проверяет это сам и падает, если нет.
         Два записанных прогона на разном железе: счётчики совпадают, расходятся только секунды.</span>
       <span class="en">12 000 uncovered, 4 000 covered, 8 000 sent to manual review. A closed-form oracle
-        and a complete replay produce the same report down to the byte — the benchmark asserts it and
+        and a complete replay produce the same report down to the byte - the benchmark asserts it and
         fails if it slips. Two recorded runs on different hardware: identical counts, only the seconds differ.</span>
       <br><br>
-      <b>verify</b> —
+      <b>verify</b> -
       <span class="ru">пакет по позиции хранит SHA-256 исходных файлов и пересобирается из них заново.
         В README прямо сказано, чего хэш <i>не</i> доказывает: ни авторства, ни подписи, ни юридической силы.</span>
       <span class="en">an evidence pack carries the SHA-256 of the source files and is rebuilt from them
@@ -444,13 +599,13 @@
       <span class="tests">16 tests · 0 deps</span>
     </div>
     <p>
-      <span class="ru">Услуга оказана — попала ли она в счёт и по той ли ставке. Сверяет события
+      <span class="ru">Услуга оказана - попала ли она в счёт и по той ли ставке. Сверяет события
         потребления, историю тарифов и выгрузку строк счетов за закрытый месяц.</span>
-      <span class="en">The service was delivered — did it reach the invoice, and at the right rate?
+      <span class="en">The service was delivered - did it reach the invoice, and at the right rate?
         It reconciles metering events, rate history and an export of invoice lines for a closed month.</span>
     </p>
     <div class="look">
-      <b>usageledger/reconcile.py</b> —
+      <b>usageledger/reconcile.py</b> -
       <span class="ru">ставка берётся та, что действовала <i>в день события</i>, а не последняя в файле.
         Повторная доставка той же строки не начисляет второй раз; вторая, отдельная строка на то же
         событие остаётся в доказательствах с пометкой на разбор, а не объявляется дублем автоматически.
@@ -461,7 +616,7 @@
         same event stays in the evidence flagged for review instead of being declared a double charge.
         Under- and over-billing are counted separately and never netted, and currencies are never summed.</span>
       <br><br>
-      <b>300 000 событий, 300 001 строка счёта</b> —
+      <b>300 000 событий, 300 001 строка счёта</b> -
       <span class="ru">150 001 расхождение с доказательством по каждому. 30 000 точных повторов строк
         не создали ни одной записи, а повтор всех 300 000 событий после переоткрытия базы дал ноль
         вставок. Независимый расчёт совпал с результатом сверки.</span>
@@ -469,7 +624,7 @@
         nothing, and replaying all 300 000 events after reopening the database inserted zero rows.
         An independent calculation matched the reconciliation.</span>
       <br><br>
-      <b>usageledger/core.py</b> —
+      <b>usageledger/core.py</b> -
       <span class="ru">запись, пришедшая под известным ID с другим содержимым, обрывает весь этот импорт,
         а не переписывает то, что уже известно. Выгрузка либо загружается целиком, либо не загружается.</span>
       <span class="en">a record arriving under a known id with different content aborts that whole import
@@ -485,30 +640,30 @@
       <span class="tests">13 tests · 0 deps</span>
     </div>
     <p>
-      <span class="ru">На производстве подозрительная партия компонентов — какие готовые экземпляры она
-        могла затронуть. Подтверждённая связь, пробел в данных и «связи не видно» — три разные категории,
+      <span class="ru">На производстве подозрительная партия компонентов - какие готовые экземпляры она
+        могла затронуть. Подтверждённая связь, пробел в данных и "связи не видно" - три разные категории,
         которые никогда не смешиваются в одну цифру.</span>
-      <span class="en">A suspect component lot on the line — which finished units could it have reached?
-        A confirmed link, a gap in the data and “no link observed” are three separate categories that
+      <span class="en">A suspect component lot on the line - which finished units could it have reached?
+        A confirmed link, a gap in the data and "no link observed" are three separate categories that
         are never collapsed into one number.</span>
     </p>
     <div class="look">
-      <b>lotlens/core.py</b> —
+      <b>lotlens/core.py</b> -
       <span class="ru">один обход в ширину собирает потомков подозрительной партии, отдельный
         multi-source обход разносит метки неполной родословной. Ромб считается один раз: изделие,
-        до которого ведут два пути, — это одно изделие, а не два. «Связь не найдена» сформулировано
+        до которого ведут два пути, - это одно изделие, а не два. "Связь не найдена" сформулировано
         как свойство снимка, а не как разрешение на отгрузку, и так же написано в отчёте.</span>
       <span class="en">one breadth-first pass collects the descendants of the suspect lot, a separate
         multi-source pass propagates the incomplete-lineage markers. A diamond counts once: a unit
-        reachable by two paths is one unit, not two. “No link observed” is stated as a property of the
-        snapshot rather than permission to ship — and the report says so too.</span>
+        reachable by two paths is one unit, not two. "No link observed" is stated as a property of the
+        snapshot rather than permission to ship - and the report says so too.</span>
       <br><br>
-      <b>400 000 экземпляров, 407 144 узла, 409 000 связей</b> —
+      <b>400 000 экземпляров, 407 144 узла, 409 000 связей</b> -
       <span class="ru">18 200 подтверждённых, из них 3 640 уже отгружены; 14 300 требуют проверки данных;
-        367 500 без видимой связи. Независимая формула генератора и результат обхода совпали — расхождение
+        367 500 без видимой связи. Независимая формула генератора и результат обхода совпали - расхождение
         роняет прогон. Два записанных прогона на разном железе, счётчики одинаковые.</span>
       <span class="en">18 200 confirmed, of which 3 640 have already shipped; 14 300 need their lineage
-        checked; 367 500 with no observed link. A closed-form oracle and the traversal agreed — a mismatch
+        checked; 367 500 with no observed link. A closed-form oracle and the traversal agreed - a mismatch
         aborts the run. Two recorded runs on different hardware, identical counts.</span>
     </div>
     <a class="demo" href="demo/lotlens.html">
@@ -521,7 +676,7 @@
       <span class="tests">Rust + WebAssembly · 0 deps</span>
     </div>
     <p>
-      <span class="ru">Два совмещённых 3D-скана одного помещения на входе — карта того, что появилось
+      <span class="ru">Два совмещённых 3D-скана одного помещения на входе - карта того, что появилось
         и что исчезло, на выходе. Один HTML-файл: движок на Rust зашит в него как WebAssembly,
         сканы читаются через File API и никуда не уходят.</span>
       <span class="en">Two co-registered 3D scans of the same room in, a map of what appeared and what
@@ -529,19 +684,19 @@
         are read through the File API and never leave the machine.</span>
     </p>
     <div class="look">
-      <b>Воспроизводимый бинарник</b> —
+      <b>Воспроизводимый бинарник</b> -
       <span class="ru">в файле лежат 39 758 байт WebAssembly в base64: глазами такое не прочитать,
         и обычно это просьба поверить на слово. Поэтому CI на каждый push собирает модуль из
         <code>src/</code> заново, пересобирает <code>viewer.html</code> и <b>падает при расхождении
         хоть в одном байте</b>, а хеши пишет в лог. Сейчас сходится: <code>e594fe6a…</code></span>
-      <span class="en">the file carries 39 758 bytes of WebAssembly as base64 — unreadable by eye,
+      <span class="en">the file carries 39 758 bytes of WebAssembly as base64 - unreadable by eye,
         and normally a request to take it on trust. So CI rebuilds the module from <code>src/</code>
         on every push, regenerates <code>viewer.html</code> and <b>fails on a single differing
         byte</b>, logging both hashes. It currently matches: <code>e594fe6a…</code></span>
       <br><br>
-      <b>Ничего наружу</b> —
+      <b>Ничего наружу</b> -
       <span class="ru">у самого модуля <b>ноль импортов</b>: он не может обратиться ни к сети,
-        ни к файлам — только к переданной ему памяти, и экспортирует ровно три функции. Страница
+        ни к файлам - только к переданной ему памяти, и экспортирует ровно три функции. Страница
         вдобавок закрыта политикой <code>connect-src 'none'</code>, а браузерный тест проверяет,
         что за весь сценарий ушло 0 HTTP-запросов.</span>
       <span class="en">the module itself has <b>zero imports</b>: it cannot reach the network or the
@@ -549,14 +704,14 @@
         additionally locked down with <code>connect-src 'none'</code>, and the browser test asserts
         that the whole scenario issued 0 HTTP requests.</span>
       <br><br>
-      <b>2 млн точек</b> —
+      <b>2 млн точек</b> -
       <span class="ru">по 1 млн в каждом скане, ровно <b>20 000 исчезнувших</b> и <b>20 000 новых</b>
         ячеек. Ожидаемое число считается независимо из параметров генератора, и прогон падает при
-        расхождении. 0,59 с в нативном Rust, 0,98 с в WebAssembly — и 1,39 с на второй, более
+        расхождении. 0,59 с в нативном Rust, 0,98 с в WebAssembly - и 1,39 с на второй, более
         медленной машине с теми же счётчиками.</span>
       <span class="en">one million per scan, exactly <b>20 000 removed</b> and <b>20 000 added</b>
         cells. The expected figure is derived independently from the generator's parameters and the
-        run fails on a mismatch. 0.59 s in native Rust, 0.98 s in WebAssembly — and 1.39 s on a
+        run fails on a mismatch. 0.59 s in native Rust, 0.98 s in WebAssembly - and 1.39 s on a
         second, slower machine with identical counts.</span>
     </div>
     <a class="demo" href="demo/voxeldelta.html">
@@ -577,7 +732,7 @@
         holding already started operations fixed.</span>
     </p>
     <div class="look">
-      <b>Проверяющий отдельно от решателя</b> —
+      <b>Проверяющий отдельно от решателя</b> -
       <span class="ru">верификатор заново выводит всё: порядок операций, пересечения на станке, окна
         обслуживания, сроки, уже начатые операции и нагрузку в каждом получасовом слоте. Если план
         его не проходит, <code>solve()</code> бросает исключение, а не возвращает расписание.
@@ -587,27 +742,27 @@
         slot. If a plan does not pass it, <code>solve()</code> raises instead of returning the
         schedule. A solver bug becomes a crash, not a shift people work to.</span>
       <br><br>
-      <b>5 из 8 → 6 из 8 заказов</b> —
-      <span class="ru">при лимите 110 кВт жадный планировщик укладывает 5 заказов в срок, CP-SAT — 6,
+      <b>5 из 8 → 6 из 8 заказов</b> -
+      <span class="ru">при лимите 110 кВт жадный планировщик укладывает 5 заказов в срок, CP-SAT - 6,
         пик 108 кВт, ни одного слота выше лимита. Сравнение идёт с жадным планировщиком на тех же
-        ограничениях. Опустите лимит до 20 кВт: одна фоновая нагрузка 24 кВт выше него — демо скажет,
+        ограничениях. Опустите лимит до 20 кВт: одна фоновая нагрузка 24 кВт выше него - демо скажет,
         что плана нет, и назовёт слот, вместо правдоподобной картинки.</span>
       <span class="en">under a 110 kW cap a greedy planner gets 5 orders in on time and CP-SAT gets 6,
         with a 108 kW peak and no slot over the cap. The comparison is against a greedy planner under
         the same constraints. Drop the cap to 20 kW and the 24 kW background load alone exceeds it:
         the demo says there is no plan and names the slot, instead of showing a plausible one.</span>
       <br><br>
-      <b>Цифры из README проверяет CI</b> —
+      <b>Цифры из README проверяет CI</b> -
       <span class="ru">два случая решены до доказанного оптимума и обязаны совпадать на любой машине;
         три крупных останавливаются по таймеру на 3 с, поэтому у них зафиксированы только статус,
         база и ноль нарушений. <code>check-claims.py</code> пересчитывает всё это на Linux и Windows.
-        Два полных прогона на разном железе лежат в репозитории, и в одном случае они разошлись —
+        Два полных прогона на разном железе лежат в репозитории, и в одном случае они разошлись -
         ровно поэтому и сказано, какие цифры прибить нельзя.</span>
       <span class="en">two cases are solved to a proven optimum and must match on any machine; the
         three large ones stop on a three-second clock, so only their status, baseline and
         zero-violation count are pinned. <code>check-claims.py</code> re-derives all of it on Linux
         and Windows. Two full runs on different hardware are committed, and one case disagrees
-        between them — which is exactly why the README says which numbers cannot be pinned.</span>
+        between them - which is exactly why the README says which numbers cannot be pinned.</span>
     </div>
     <a class="demo" href="demo/factory-power-planner.html">
       <span class="ru">Подвигать лимит →</span><span class="en">Move the cap →</span></a>
@@ -619,28 +774,28 @@
       <span class="tests">67 tests · Windows / macOS / Linux</span>
     </div>
     <p>
-      <span class="ru">Здесь не кейс, а инструмент. «Файл открыт в другой программе» — а в какой,
+      <span class="ru">Здесь не кейс, а инструмент. "Файл открыт в другой программе" - а в какой,
         система не говорит. <code>unstick отчёт.xlsx</code> называет процесс, <code>--kill</code>
         освобождает файл. Та же команда для порта, который уже занят.</span>
-      <span class="en">Not a case study but a tool. "The file is open in another program" -- and the
+      <span class="en">Not a case study but a tool. "The file is open in another program" - and the
         system will not say which one. <code>unstick report.xlsx</code> names the process and
         <code>--kill</code> takes the file back. The same command works for a port already in use.</span>
     </p>
     <div class="look">
-      <b>Говорит, чего не видит</b> —
+      <b>Говорит, чего не видит</b> -
       <span class="ru">каждая система прячет свою половину ответа: Linux покажет чужие открытые
         файлы только root, macOS так же скрывает владельцев сокетов, а Windows вообще не умеет
         перечислять хэндлы без драйвера. Поэтому в выводе стоит, <b>сколько процессов осмотреть не
-        удалось</b>: пустой результат и уверенное «никто не держит» — разные ответы.</span>
+        удалось</b>: пустой результат и уверенное "никто не держит" - разные ответы.</span>
       <span class="en">each system hides a different half: Linux names another user's open files
         only to root, macOS hides socket owners the same way, and Windows cannot enumerate handles
         at all without a driver. So the output states <b>how many processes could not be
         inspected</b>: an empty result and a definite "nothing" are not the same answer.</span>
       <br><br>
-      <b>67 тестов без моков</b> —
+      <b>67 тестов без моков</b> -
       <span class="ru">каждый поднимает настоящий процесс, который держит настоящий файл или
         биндит настоящий сокет. Так нашлось то, чего не видно на одной машине: на Windows
-        <code>python.exe</code> внутри venv — лаунчер, и сокет держит не тот процесс, который
+        <code>python.exe</code> внутри venv - лаунчер, и сокет держит не тот процесс, который
         вернул <code>Popen</code>. CI гоняет набор на трёх системах и Python 3.11-3.13.</span>
       <span class="en">each one starts a real process that opens a real file or binds a real
         socket. That caught what a single machine could not: on Windows a virtualenv's
@@ -665,18 +820,18 @@
     <h3><span class="ru">Подбор паспортов качества к спецификациям</span>
         <span class="en">Matching quality certificates to construction specifications</span></h3>
     <p>
-      <span class="ru">Инженеры ПТО вручную перебирали архив из 1 500–3 000 сканов, чтобы приложить документ
+      <span class="ru">Инженеры ПТО вручную перебирали архив из 1 500-3 000 сканов, чтобы приложить документ
         к каждой строке спецификации. Гибридный OCR: текстовый слой читается бесплатно, в OCR уходят только
         настоящие сканы, результат кэшируется по хешу файла. Правило zero-false-green: числовые параметры
-        сверяет код, а не модель, поэтому сертификат на другую толщину не пройдёт как «готово».</span>
-      <span class="en">QA engineers were hand-searching an archive of 1 500–3 000 scans to attach a document
+        сверяет код, а не модель, поэтому сертификат на другую толщину не пройдёт как "готово".</span>
+      <span class="en">QA engineers were hand-searching an archive of 1 500-3 000 scans to attach a document
         to every line of a specification. Hybrid OCR: the text layer is read for free, only true scans go to
-        OCR, results cached by file hash. A zero-false-green rule — numeric parameters are checked by code,
+        OCR, results cached by file hash. A zero-false-green rule - numeric parameters are checked by code,
         not by the model, so a certificate for a different thickness cannot pass as ready.</span>
     </p>
     <div class="nums">
       <span class="num">53 <span class="ru">позиции</span><span class="en">positions</span> &lt; 1 min</span>
-      <span class="num">1 500–3 000 <span class="ru">документов</span><span class="en">documents</span></span>
+      <span class="num">1 500-3 000 <span class="ru">документов</span><span class="en">documents</span></span>
       <span class="num">Python · Yandex Vision · PyMuPDF · SQLite FTS5 · openpyxl</span>
     </div>
   </div>
@@ -756,7 +911,7 @@
     <p>
       <span class="ru">В каталоге только названия, характеристики разбросаны по сайтам. Сбор проверенных
         характеристик с приоритетом официальных источников, генерация готового HTML обратно в ту же книгу
-        Excel без изменения структуры. Если данные не подтверждены — цифры не выдумываются.</span>
+        Excel без изменения структуры. Если данные не подтверждены - цифры не выдумываются.</span>
       <span class="en">The catalog held only names; specifications were scattered across sites. Verified
         specifications gathered with manufacturer sources preferred, HTML written back into the same
         workbook without changing its structure. Where data could not be confirmed, no numbers are invented.</span>
@@ -810,6 +965,7 @@
     <span class="chip">Gin</span><span class="chip">PostgreSQL</span><span class="chip">SQLite</span>
     <span class="chip">Redis</span><span class="chip">Playwright</span><span class="chip">aiogram</span>
     <span class="chip">Docker Compose</span><span class="chip">Nginx</span><span class="chip">Prometheus</span>
+    <span class="chip">Polars</span><span class="chip">DuckDB</span>
     <span class="chip">n8n</span><span class="chip">PyMuPDF</span><span class="chip">pytest</span>
   </div>
 </section>
@@ -817,7 +973,7 @@
 <section id="contact">
   <h2><span class="ru">Связь</span><span class="en">Contact</span></h2>
   <p class="sub">
-    <span class="ru">Пишите в Telegram — отвечаю там. Переписка предпочтительнее звонков:
+    <span class="ru">Пишите в Telegram - отвечаю там. Переписка предпочтительнее звонков:
       задачу удобнее обсуждать текстом, и всё остаётся записанным.</span>
     <span class="en">Telegram is the fastest way to reach me. I prefer written contact to
       calls: a brief is easier to discuss in text, and everything stays on the record.</span>

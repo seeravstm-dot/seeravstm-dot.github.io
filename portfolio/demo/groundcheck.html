@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>report.md - checked numbers</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f6f5f1; --paper: #ffffff; --ink: #1c1b19; --soft: #5f5d57; --line: #dedbd2;
+  --right: #1f7a4d; --right-back: #e2f2e8; --wrong: #b3261e; --wrong-back: #fbe3e0;
+  --unclear: #8a5a00; --unclear-back: #fbefd2; --unknown: #5b5a86; --unknown-back: #ebeaf6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #161614; --paper: #1f1f1c; --ink: #eceae3; --soft: #a5a299; --line: #3a3934;
+    --right: #7fd0a2; --right-back: #1d3a2a; --wrong: #ff9d94; --wrong-back: #4a201c;
+    --unclear: #f0c36a; --unclear-back: #42330f; --unknown: #b9b7ea; --unknown-back: #2f2e4a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+header { padding: 28px 32px 20px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 22px; margin: 0 0 4px; overflow-wrap: anywhere; }
+header p { margin: 0; color: var(--soft); font-size: 14px; }
+.bar { display: flex; height: 10px; gap: 2px; margin: 18px 0 10px; max-width: 720px; }
+.bar i { border-radius: 3px; min-width: 6px; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter label { display: inline-flex; gap: 8px; align-items: center; padding: 4px 12px;
+  border: 1px solid var(--line); border-radius: 99px; background: var(--paper);
+  font-size: 14px; cursor: pointer; }
+.filter input { accent-color: var(--soft); margin: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: start; }
+article { background: var(--paper); margin: 28px 32px; padding: 36px 44px;
+  border: 1px solid var(--line); border-radius: 6px; font: 17px/1.75 Georgia, "Times New Roman", serif; }
+article h2, article h3, article h4 { font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.3;
+  margin: 1.6em 0 .5em; }
+article > :first-child { margin-top: 0; }
+article h2 { font-size: 25px; } article h3 { font-size: 19px; } article h4 { font-size: 16px; }
+article p { margin: 0 0 1em; }
+article .item { margin: 0 0 .5em; padding-left: 1.3em; position: relative; }
+article .item::before { content: ""; position: absolute; left: .3em; top: .75em; width: 5px;
+  height: 5px; border-radius: 50%; background: var(--soft); }
+article .cell { display: inline-block; margin: 0 6px 6px 0; padding: 0 8px; font-size: 14px;
+  border: 1px solid var(--line); border-radius: 3px; color: var(--soft); }
+a.n { color: inherit; text-decoration: none; padding: 1px 4px; border-radius: 4px;
+  border-bottom: 2px solid; }
+a.right { background: var(--right-back); border-color: var(--right); }
+a.wrong { background: var(--wrong-back); border-color: var(--wrong); font-weight: 700; }
+a.unclear { background: var(--unclear-back); border-color: var(--unclear); border-bottom-style: dashed; }
+a.unknown { background: var(--unknown-back); border-color: var(--unknown); border-bottom-style: dotted; }
+a.n:hover, a.n:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+aside { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 28px 60px 0; }
+section { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid;
+  border-radius: 6px; padding: 12px 16px; margin: 0 0 12px; scroll-margin: 28px; font-size: 14px; }
+body section:target { display: block; box-shadow: 0 0 0 3px var(--soft); }
+section.right { border-left-color: var(--right); } section.wrong { border-left-color: var(--wrong); }
+section.unclear { border-left-color: var(--unclear); }
+section.unknown { border-left-color: var(--unknown); }
+section p { margin: 0 0 6px; overflow-wrap: anywhere; } section p:last-child { margin: 0; }
+.top { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); font-size: 13px; }
+.top b { font-weight: 600; }
+.top b.right { color: var(--right); } .top b.wrong { color: var(--wrong); }
+.top b.unclear { color: var(--unclear); } .top b.unknown { color: var(--unknown); }
+.fix del { color: var(--wrong); } .fix ins { color: var(--right); text-decoration: none;
+  font-weight: 700; }
+.fix { font-size: 17px; }
+.soft { color: var(--soft); }
+.why { font-weight: 600; }
+body:has(#s-right:not(:checked)) section.right, body:has(#s-wrong:not(:checked)) section.wrong,
+body:has(#s-unclear:not(:checked)) section.unclear,
+body:has(#s-unknown:not(:checked)) section.unknown { display: none; }
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  article { margin: 16px; padding: 22px 20px; }
+  aside { position: static; height: auto; padding: 0 16px 40px; }
+  header { padding: 20px 16px; }
+}
+@media print { aside { position: static; height: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>report.md</h1>
+  <p>38 numbers compared with company.xlsx, orders.csv</p>
+  <div class="bar" aria-hidden="true">
+    <i style="flex: 31; background: var(--right)"></i>
+    <i style="flex: 7; background: var(--wrong)"></i>
+  </div>
+  <div class="filter">
+    <label><input type="checkbox" id="s-right" >
+      31 right</label>
+    <label><input type="checkbox" id="s-wrong" checked>
+      7 wrong</label>
+  </div>
+</header>
+<main>
+<article>
+<h2>Yearly report 2025</h2>
+<p>In 2025 the shop took <a class="n right" id="n1" href="#c1" title="2,379, from 2,379 rows of orders.csv">2,379</a> orders worth <a class="n right" id="n2" href="#c2" title="199,646.31, from 2,379 rows of orders.csv, column total">€199,646</a>. That is <a class="n right" id="n3" href="#c3" title="199,646.31 against 169,855.51 = +17.54%, from 2,379 rows of orders.csv, column total">17.5%</a> more revenue than in 2024. We served <a class="n right" id="n4" href="#c4" title="1,285, from 2,379 rows of orders.csv, column customer_id">1,285</a> customers, and the average order value was <a class="n wrong" id="n5" href="#c5" title="should be €83.92">€66.22</a>.</p>
+<h3>Markets</h3>
+<p>Germany was the <a class="n right" id="n6" href="#c6" title="place 1 of 6: Germany 72,493.09, Poland 38,316.59, France 36,046.43, Spain 23,848.07 and 2 more">largest</a> market with <a class="n right" id="n7" href="#c7" title="72,493.09, from 848 rows of orders.csv, column total">€72,493</a>, followed by Poland with <a class="n right" id="n8" href="#c8" title="38,316.59, from 452 rows of orders.csv, column total">€38,317</a>. Germany alone made up <a class="n right" id="n9" href="#c9" title="72,493.09 of 199,646.31 = 36.31%, from 848 rows of orders.csv, column total">36%</a> of revenue.</p>
+<p class="item">Revenue in Poland grew by <a class="n right" id="n10" href="#c10" title="38,316.59 against 22,456.06 = +70.63%, from 452 rows of orders.csv, column total">70.6%</a>, from <a class="n right" id="n11" href="#c11" title="22,456.06, from 274 rows of orders.csv, column total">€22,456</a> in 2024 to <a class="n right" id="n12" href="#c12" title="38,316.59, from 452 rows of orders.csv, column total">€38,317</a> in 2025.</p>
+<p class="item">Customers in Spain placed <a class="n wrong" id="n13" href="#c13" title="should be 287">272</a> orders in 2025.</p>
+<p class="item">France brought in <a class="n wrong" id="n14" href="#c14" title="should be €36,046">€20,484</a>.</p>
+<h3>Products and channels</h3>
+<p>Jackets were the <a class="n right" id="n15" href="#c15" title="place 1 of 5: Jackets 73,442.40, Shoes 72,582.64, Shirts 30,768.26, Bags 19,866.96 and 1 more">strongest</a> category in 2025 with <a class="n right" id="n16" href="#c16" title="73,442.40, from 420 rows of orders.csv, column total">€73,442</a> in revenue. Shirts sold for <a class="n right" id="n17" href="#c17" title="30,768.26, from 847 rows of orders.csv, column total">€30,768</a>, and shoes and jackets together brought <a class="n right" id="n18" href="#c18" title="146,025.04 of 199,646.31 = 73.14%, from 1,129 rows of orders.csv, column total">73%</a> of revenue. The most expensive order of the year cost <a class="n right" id="n19" href="#c19" title="424.03, from 2,379 rows of orders.csv, column total">€424.03</a>.</p>
+<p>Online sales accounted for <a class="n right" id="n20" href="#c20" title="139,231.04 of 199,646.31 = 69.74%, from 1,672 rows of orders.csv, column total">69.7%</a> of revenue in 2025, compared with <a class="n right" id="n21" href="#c21" title="107,137.20 of 169,855.51 = 63.08%, from 1,232 rows of orders.csv, column total">63.1%</a> in 2024. In the third quarter of 2025 we sold goods for <a class="n wrong" id="n22" href="#c22" title="should be €47,244">€42,744</a>. In December 2025 alone <a class="n right" id="n23" href="#c23" title="252, from 252 rows of orders.csv">252</a> orders came in, an average of <a class="n right" id="n24" href="#c24" title="8.13, from 252 rows of orders.csv">8.1</a> per day.</p>
+<p>Customers returned <a class="n right" id="n25" href="#c25" title="173, from 173 rows of orders.csv">173</a> orders in 2025, or <a class="n wrong" id="n26" href="#c26" title="should be 7%">73%</a> of all orders.</p>
+<h3>Results</h3>
+<p>Revenue rose to <a class="n right" id="n27" href="#c27" title="1,612, from company.xlsx Results!D4">€1.61 million</a> in 2025 and costs to <a class="n right" id="n28" href="#c28" title="1,254, from company.xlsx Results!D5">€1.25 million</a>. Profit increased from <a class="n right" id="n29" href="#c29" title="276, from company.xlsx Results!C6">€276 thousand</a> to <a class="n right" id="n30" href="#c30" title="358, from company.xlsx Results!D6">€358 thousand</a>, a gain of <a class="n wrong" id="n31" href="#c31" title="should be 30%">23%</a>. Marketing costs rose by <a class="n right" id="n32" href="#c32" title="151 against 135 = +11.85%, from company.xlsx Results!D7">12%</a> in 2025.</p>
+<h3>People</h3>
+<p>The company has <a class="n right" id="n33" href="#c33" title="50, from 50 rows of company.xlsx, sheet Staff">50</a> employees in <a class="n right" id="n34" href="#c34" title="4, from 50 rows of company.xlsx, sheet Staff, column Team">four</a> teams. The warehouse is the <a class="n right" id="n35" href="#c35" title="place 1 of 4: Warehouse 92,600, Support 79,300, Sales 51,300, IT 27,300">largest</a> team with <a class="n right" id="n36" href="#c36" title="21, from 21 rows of company.xlsx, sheet Staff">21</a> people, and <a class="n right" id="n37" href="#c37" title="14, from 14 rows of company.xlsx, sheet Staff">14</a> people work in support, where the average salary is <a class="n wrong" id="n38" href="#c38" title="should be €5,664">€5,964</a>.</p>
+</article>
+<aside>
+<section class="right" id="c1">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n1">line 3</a></p>
+  <p class="fix">2,379</p>
+  <p>rows of orders, 2025</p>
+  <p class="soft">2,379, from 2,379 rows of orders.csv</p>
+</section>
+<section class="right" id="c2">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n2">line 3</a></p>
+  <p class="fix">€199,646</p>
+  <p>sum of total, 2025</p>
+  <p class="soft">199,646.31, from 2,379 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c3">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n3">line 3</a></p>
+  <p class="fix">17.5%</p>
+  <p>change of sum of total, 2025 against 2024</p>
+  <p class="soft">199,646.31 against 169,855.51 = +17.54%, from 2,379 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c4">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n4">line 3</a></p>
+  <p class="fix">1,285</p>
+  <p>number of different customer_id, 2025</p>
+  <p class="soft">1,285, from 2,379 rows of orders.csv, column customer_id</p>
+</section>
+<section class="wrong" id="c5">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n5">line 3</a></p>
+  <p class="fix"><del>€66.22</del> <ins>should be €83.92</ins></p>
+<p class="why">this is the median</p>  <p>average of total, 2025</p>
+  <p class="soft">83.92, from 2,379 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c6">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n6">line 7</a></p>
+  <p class="fix">largest</p>
+  <p>place of Germany by sum of total, 2025</p>
+  <p class="soft">place 1 of 6: Germany 72,493.09, Poland 38,316.59, France 36,046.43, Spain 23,848.07 and 2 more</p>
+</section>
+<section class="right" id="c7">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n7">line 7</a></p>
+  <p class="fix">€72,493</p>
+  <p>sum of total, Germany, 2025</p>
+  <p class="soft">72,493.09, from 848 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c8">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n8">line 7</a></p>
+  <p class="fix">€38,317</p>
+  <p>sum of total, Poland, 2025</p>
+  <p class="soft">38,316.59, from 452 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c9">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n9">line 7</a></p>
+  <p class="fix">36%</p>
+  <p>share of Germany in sum of total, 2025</p>
+  <p class="soft">72,493.09 of 199,646.31 = 36.31%, from 848 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c10">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n10">line 9</a></p>
+  <p class="fix">70.6%</p>
+  <p>change of sum of total, 2025 against 2024, Poland</p>
+  <p class="soft">38,316.59 against 22,456.06 = +70.63%, from 452 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c11">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n11">line 9</a></p>
+  <p class="fix">€22,456</p>
+  <p>sum of total, Poland, 2024</p>
+  <p class="soft">22,456.06, from 274 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c12">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n12">line 9</a></p>
+  <p class="fix">€38,317</p>
+  <p>sum of total, Poland, 2025</p>
+  <p class="soft">38,316.59, from 452 rows of orders.csv, column total</p>
+</section>
+<section class="wrong" id="c13">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n13">line 10</a></p>
+  <p class="fix"><del>272</del> <ins>should be 287</ins></p>
+<p class="why">this is 2024</p>  <p>rows of orders, Spain, 2025</p>
+  <p class="soft">287, from 287 rows of orders.csv</p>
+</section>
+<section class="wrong" id="c14">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n14">line 11</a></p>
+  <p class="fix"><del>€20,484</del> <ins>should be €36,046</ins></p>
+<p class="why">this is Italy</p>  <p>sum of total, France, 2025</p>
+  <p class="soft">36,046.43, from 434 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c15">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n15">line 15</a></p>
+  <p class="fix">strongest</p>
+  <p>place of Jackets by sum of total, 2025</p>
+  <p class="soft">place 1 of 5: Jackets 73,442.40, Shoes 72,582.64, Shirts 30,768.26, Bags 19,866.96 and 1 more</p>
+</section>
+<section class="right" id="c16">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n16">line 15</a></p>
+  <p class="fix">€73,442</p>
+  <p>sum of total, Jackets, 2025</p>
+  <p class="soft">73,442.40, from 420 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c17">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n17">line 15</a></p>
+  <p class="fix">€30,768</p>
+  <p>sum of total, Shirts, 2025</p>
+  <p class="soft">30,768.26, from 847 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c18">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n18">line 15</a></p>
+  <p class="fix">73%</p>
+  <p>share of Shoes or Jackets in sum of total, 2025</p>
+  <p class="soft">146,025.04 of 199,646.31 = 73.14%, from 1,129 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c19">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n19">line 15</a></p>
+  <p class="fix">€424.03</p>
+  <p>highest total, 2025</p>
+  <p class="soft">424.03, from 2,379 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c20">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n20">line 17</a></p>
+  <p class="fix">69.7%</p>
+  <p>share of Online in sum of total, 2025</p>
+  <p class="soft">139,231.04 of 199,646.31 = 69.74%, from 1,672 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c21">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n21">line 17</a></p>
+  <p class="fix">63.1%</p>
+  <p>share of Online in sum of total, 2024</p>
+  <p class="soft">107,137.20 of 169,855.51 = 63.08%, from 1,232 rows of orders.csv, column total</p>
+</section>
+<section class="wrong" id="c22">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n22">line 17</a></p>
+  <p class="fix"><del>€42,744</del> <ins>should be €47,244</ins></p>
+<p class="why">two digits are swapped</p>  <p>sum of total, Q3 2025</p>
+  <p class="soft">47,243.82, from 576 rows of orders.csv, column total</p>
+</section>
+<section class="right" id="c23">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n23">line 17</a></p>
+  <p class="fix">252</p>
+  <p>rows of orders, December 2025</p>
+  <p class="soft">252, from 252 rows of orders.csv</p>
+</section>
+<section class="right" id="c24">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n24">line 17</a></p>
+  <p class="fix">8.1</p>
+  <p>rows of orders per day, December 2025</p>
+  <p class="soft">8.13, from 252 rows of orders.csv</p>
+</section>
+<section class="right" id="c25">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n25">line 19</a></p>
+  <p class="fix">173</p>
+  <p>rows of orders, returned, 2025</p>
+  <p class="soft">173, from 173 rows of orders.csv</p>
+</section>
+<section class="wrong" id="c26">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n26">line 19</a></p>
+  <p class="fix"><del>73%</del> <ins>should be 7%</ins></p>
+<p class="why">10 times too large</p>  <p>share of returned in rows of orders, 2025</p>
+  <p class="soft">173 of 2,379 = 7.27%, from 173 rows of orders.csv</p>
+</section>
+<section class="right" id="c27">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n27">line 23</a></p>
+  <p class="fix">€1.61 million</p>
+  <p>Revenue, 2025</p>
+  <p class="soft">1,612, from company.xlsx Results!D4</p>
+</section>
+<section class="right" id="c28">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n28">line 23</a></p>
+  <p class="fix">€1.25 million</p>
+  <p>Costs, 2025</p>
+  <p class="soft">1,254, from company.xlsx Results!D5</p>
+</section>
+<section class="right" id="c29">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n29">line 23</a></p>
+  <p class="fix">€276 thousand</p>
+  <p>Profit, 2024</p>
+  <p class="soft">276, from company.xlsx Results!C6</p>
+</section>
+<section class="right" id="c30">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n30">line 23</a></p>
+  <p class="fix">€358 thousand</p>
+  <p>Profit, 2025</p>
+  <p class="soft">358, from company.xlsx Results!D6</p>
+</section>
+<section class="wrong" id="c31">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n31">line 23</a></p>
+  <p class="fix"><del>23%</del> <ins>should be 30%</ins></p>
+<p class="why">the comparison is the wrong way round</p>  <p>change of Profit, 2025 against 2024</p>
+  <p class="soft">358 against 276 = +29.71%, from company.xlsx Results!D6</p>
+</section>
+<section class="right" id="c32">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n32">line 23</a></p>
+  <p class="fix">12%</p>
+  <p>change of Marketing, 2025 against 2024</p>
+  <p class="soft">151 against 135 = +11.85%, from company.xlsx Results!D7</p>
+</section>
+<section class="right" id="c33">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n33">line 27</a></p>
+  <p class="fix">50</p>
+  <p>rows of Staff</p>
+  <p class="soft">50, from 50 rows of company.xlsx, sheet Staff</p>
+</section>
+<section class="right" id="c34">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n34">line 27</a></p>
+  <p class="fix">four</p>
+  <p>number of different Team</p>
+  <p class="soft">4, from 50 rows of company.xlsx, sheet Staff, column Team</p>
+</section>
+<section class="right" id="c35">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n35">line 27</a></p>
+  <p class="fix">largest</p>
+  <p>place of Warehouse by sum of Salary</p>
+  <p class="soft">place 1 of 4: Warehouse 92,600, Support 79,300, Sales 51,300, IT 27,300</p>
+</section>
+<section class="right" id="c36">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n36">line 27</a></p>
+  <p class="fix">21</p>
+  <p>rows of Staff, Warehouse</p>
+  <p class="soft">21, from 21 rows of company.xlsx, sheet Staff</p>
+</section>
+<section class="right" id="c37">
+  <p class="top"><b class="right">right</b><a class="soft" href="#n37">line 27</a></p>
+  <p class="fix">14</p>
+  <p>rows of Staff, Support</p>
+  <p class="soft">14, from 14 rows of company.xlsx, sheet Staff</p>
+</section>
+<section class="wrong" id="c38">
+  <p class="top"><b class="wrong">wrong</b><a class="soft" href="#n38">line 27</a></p>
+  <p class="fix"><del>€5,964</del> <ins>should be €5,664</ins></p>
+  <p>average of Salary, Support</p>
+  <p class="soft">5,664.29, from 14 rows of company.xlsx, sheet Staff, column Salary</p>
+</section>
+</aside>
+</main>
+</body>
+</html>

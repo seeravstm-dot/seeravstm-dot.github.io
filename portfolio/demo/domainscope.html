@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>shop.example - F</title>
+<style>
+:root{color-scheme:light dark;--page:#f6f6f4;--card:#fff;--ink:#191919;--soft:#666;--line:#e4e4e1;--code:#f3f3f0;
+--critical:#b3202a;--high:#dc3c3d;--medium:#b87700;--low:#257de0;--good:#0a8a1c;--unknown:#7a5bd6}
+@media(prefers-color-scheme:dark){:root{--page:#0e0e0e;--card:#191919;--ink:#efefef;--soft:#a0a0a0;--line:#303030;--code:#232323;
+--critical:#ff6b6b;--high:#eb6263;--medium:#f0b429;--low:#5aa5f5;--good:#53c556;--unknown:#a897f2}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1080px;padding:34px 26px 60px;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:32px;margin:0;letter-spacing:-.4px} h2{font-size:19px;margin:38px 0 12px}
+code,.mono{font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}
+.soft{color:var(--soft)}
+header{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.grade{flex:none;width:78px;height:78px;border-radius:18px;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff}
+.gA{background:#0a8a1c}.gB{background:#257de0}.gC{background:#b87700}.gD{background:#dc3c3d}.gF{background:#8f1520}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;text-decoration:none;color:inherit;display:block}
+a.card:hover{border-color:var(--soft)}
+.card b{display:block;font-size:22px;margin-top:5px}
+.yes,.critical,.high{color:var(--high)}.critical{color:var(--critical)}.partly,.medium{color:var(--medium)}.hardly,.low{color:var(--low)}.no,.ok{color:var(--good)}.unknown{color:var(--unknown)}
+.mail{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.mail svg{grid-row:span 2;width:34px;height:34px}
+.mail strong{font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 18px}
+summary{cursor:pointer;padding:12px 0;display:flex;gap:14px;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .level{flex:none;width:72px;font-size:13px;font-weight:600}
+summary .level::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:currentColor;margin-right:7px;transform:rotate(45deg)}
+summary::after{content:"+";margin-left:auto;color:var(--soft)} details[open] summary::after{content:"-"}
+.body{padding:0 0 15px 86px} .body p{margin:0 0 10px}
+.seen{border-left:3px solid var(--line);padding-left:12px;margin:0 0 12px} .seen div{margin-bottom:4px} .seen .where{color:var(--soft)}
+pre{margin:0;background:var(--code);border-radius:8px;padding:11px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,"Cascadia Mono",Consolas,monospace}
+.add{color:var(--good)}.remove{color:var(--high)}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.tree ul{list-style:none;margin:0;padding-left:20px;border-left:1px solid var(--line)} .tree>ul{border:0;padding:0}
+.tree li{padding:2px 0;position:relative} .tree .n{color:var(--soft);margin-left:9px;font-size:13px} .tree .bad{color:var(--high);margin-left:9px;font-size:13px}
+.meter{display:flex;gap:4px;margin:8px 0 14px} .meter i{flex:1;max-width:44px;height:10px;border-radius:3px;background:var(--line)}
+.meter i.used{background:var(--good)} .meter i.over{background:var(--high)}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{text-align:left;padding:7px 16px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere} th{color:var(--soft);font-weight:500;border:0}
+.fine{columns:2 400px;margin:0;padding:0;list-style:none} .fine li{break-inside:avoid;padding:3px 0 3px 22px;text-indent:-22px} .fine li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:5px;margin-right:13px;background:var(--good)}
+.fine li.u::before{background:var(--unknown)}
+footer{margin-top:40px;color:var(--soft);font-size:13px}
+@media(max-width:640px){.body{padding-left:0}h1{font-size:25px}header{gap:15px}.grade{width:60px;height:60px;font-size:34px}}
+</style>
+<header>
+<div class="grade gF">F</div>
+<div><h1>shop.example</h1>
+<span class="soft">29 problems, looked at on 2026-12-24 at 00:33 UTC</span></div>
+</header>
+<div class="cards">
+<a class="card" href="#send">Can somebody send mail in your name?<b class="yes">Yes</b></a>
+<a class="card" href="#read">Can somebody read mail on its way to you?<b class="yes">Yes</b></a>
+<a class="card" href="#take">Can somebody take over one of your names?<b class="yes">Yes</b></a>
+<a class="card" href="#listen">Can somebody get between you and your visitors?<b class="yes">Yes</b></a>
+<a class="card" href="#page">Can a foreign script or frame misuse your page?<b class="partly">Partly</b></a>
+<a class="card" href="#breaks">Will something break by itself?<b class="partly">Partly</b></a>
+</div>
+
+<h2>If somebody writes a mail in your name today</h2>
+<div class="cards">
+<div class="card mail"><svg class="high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+<code>billing@shop.example</code>
+<span><strong class="high">goes to the inbox</strong>
+<span class="soft">- DMARC of shop.example says none</span></span></div>
+<div class="card mail"><svg class="high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+<code>billing@www.shop.example</code>
+<span><strong class="high">goes to the inbox</strong>
+<span class="soft">- DMARC of shop.example says none</span></span></div>
+<div class="card mail"><svg class="high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>
+<code>billing@invoices.shop.example</code>
+<span><strong class="high">goes to the inbox</strong>
+<span class="soft">- DMARC of shop.example says none</span></span></div>
+</div>
+
+<h2 id="send">Can somebody send mail in your name?</h2>
+<details open>
+<summary><span class="level critical">critical</span><span>The SPF record trusts old-mailer.example, and nobody owns it</span></summary>
+<div class="body">
+<p>Whoever registers old-mailer.example may send mail in your name, with a pass from SPF.</p>
+<div class="seen"><div class="mono"><span class="where">TXT shop.example</span><br>v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all</div><div class="mono"><span class="where">TXT spf.old-mailer.example</span><br>the name does not exist</div><div class="mono"><span class="where">NS old-mailer.example</span><br>the name does not exist</div><div class="mono"><span class="where">https://rdap.registry.example/domain/old-mailer.example</span><br>status 404, the registry does not know it</div></div>
+<p><strong>What to do:</strong> Remove include:spf.old-mailer.example.</p><pre><span class="remove">- shop.example. TXT &#34;v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all&#34;</span>
+<span class="add">+ shop.example. TXT &#34;v=spf1 ip4:198.51.100.20 ip4:198.51.100.21 ip4:198.51.100.25 include:_spf.tickets.example include:_spf.crm.example ~all&#34;</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>The SPF record needs 12 lookups, only 10 are allowed</span></summary>
+<div class="body">
+<p>Receivers give up after ten and treat the whole record as an error. This hits your own mail as well.</p>
+<div class="seen"><div class="mono"><span class="where">TXT shop.example</span><br>v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all</div><div class="mono"><span class="where">a</span><br>costs 1</div><div class="mono"><span class="where">mx</span><br>costs 1</div><div class="mono"><span class="where">include:_spf.letters.example</span><br>costs 1</div><div class="mono"><span class="where">include:_spf.tickets.example</span><br>costs 3</div><div class="mono"><span class="where">include:_spf.crm.example</span><br>costs 5</div><div class="mono"><span class="where">include:spf.old-mailer.example</span><br>costs 1</div></div>
+<p><strong>What to do:</strong> This record needs 8 lookups and still allows all of your senders.</p><pre><span class="remove">- shop.example. TXT &#34;v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all&#34;</span>
+<span class="add">+ shop.example. TXT &#34;v=spf1 ip4:198.51.100.20 ip4:198.51.100.21 ip4:198.51.100.25 include:_spf.tickets.example include:_spf.crm.example ~all&#34;</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>The DMARC policy is to do nothing</span></summary>
+<div class="body">
+<p>Forged mail is delivered like real mail, and nobody reports it to you.</p>
+<div class="seen"><div class="mono"><span class="where">TXT _dmarc.shop.example</span><br>v=DMARC1; p=none</div></div>
+<p><strong>What to do:</strong> Read the reports until all of your own mail passes, then use p=reject.</p><pre><span class="remove">- _dmarc.shop.example. TXT &#34;v=DMARC1; p=none&#34;</span>
+<span class="add">+ _dmarc.shop.example. TXT &#34;v=DMARC1; p=reject; rua=mailto:postmaster@shop.example&#34;</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>The SPF record does not say what to do with others</span></summary>
+<div class="body">
+<p>It names your servers, but for all the rest the answer is: no opinion.</p>
+<div class="seen"><div class="mono"><span class="where">TXT shop.example</span><br>v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all</div></div>
+<p><strong>What to do:</strong> End the record with ~all.</p><pre><span class="remove">- shop.example. TXT &#34;v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all&#34;</span>
+<span class="add">+ shop.example. TXT &#34;v=spf1 ip4:198.51.100.20 ip4:198.51.100.21 ip4:198.51.100.25 include:_spf.tickets.example include:_spf.crm.example ~all&#34;</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>The key default has only 1024 bits</span></summary>
+<div class="body">
+<p>This is no longer thought to be safe for years to come.</p>
+<div class="seen"><div class="mono"><span class="where">TXT default._domainkey.shop.example</span><br>v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCmtqIZaA4KWevAgjDlaXjcMTFe/Yl1teSNVZCQpTyXa3J/s7hQa0awX0Z78JejVAL3w6ANGaEty78F5UPsfNVt1eICZPM323U8pewHkTS4Z/bABjesAbz6oXfwz7eYEKaOHO1n8oMrSCHU8hVcJy3un7+1qLtgz9m6rLV8gpl+ewIDAQAB</div></div>
+<p><strong>What to do:</strong> Create a new key with 2048 bits under another name, then remove this one.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Nobody gets the DMARC reports</span></summary>
+<div class="body">
+<p>Large receivers would tell you every day who sends in your name. You would also see when your own mail fails.</p>
+<div class="seen"><div class="mono"><span class="where">TXT _dmarc.shop.example</span><br>v=DMARC1; p=none</div></div>
+<p><strong>What to do:</strong> Add an address for the reports.</p><pre><span class="remove">- _dmarc.shop.example. TXT &#34;v=DMARC1; p=none&#34;</span>
+<span class="add">+ _dmarc.shop.example. TXT &#34;v=DMARC1; p=reject; rua=mailto:postmaster@shop.example&#34;</span>
+</pre></div>
+</details>
+<h2 id="read">Can somebody read mail on its way to you?</h2>
+<details open>
+<summary><span class="level critical">critical</span><span>A mail server is in old-mailer.example, and nobody owns it</span></summary>
+<div class="body">
+<p>Whoever registers old-mailer.example gets a part of your mail, with passwords to reset.</p>
+<div class="seen"><div class="mono"><span class="where">MX shop.example</span><br>20 backup.old-mailer.example.</div><div class="mono"><span class="where">A backup.old-mailer.example</span><br>the name does not exist</div><div class="mono"><span class="where">NS old-mailer.example</span><br>the name does not exist</div><div class="mono"><span class="where">https://rdap.registry.example/domain/old-mailer.example</span><br>status 404, the registry does not know it</div></div>
+<p><strong>What to do:</strong> Remove this server.</p><pre><span class="remove">- shop.example. MX 20 backup.old-mailer.example.</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>The mail server mail.shop.example does not encrypt</span></summary>
+<div class="body">
+<p>Everybody on the way can read the mail.</p>
+<div class="seen"><div class="mono"><span class="where">mail.shop.example (198.51.100.25), port 25</span><br>does not offer STARTTLS</div></div>
+<p><strong>What to do:</strong> Switch on STARTTLS.</p></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>Nothing demands that mail to you is encrypted</span></summary>
+<div class="body">
+<p>Somebody between the servers can answer that encryption is not possible. Then the sender uses none, and nobody notices.</p>
+<div class="seen"><div class="mono"><span class="where">TXT _mta-sts.shop.example</span><br>the name does not exist</div></div>
+<p><strong>What to do:</strong> Publish a policy for MTA-STS at https://mta-sts.shop.example/.well-known/mta-sts.txt (version: STSv1 / mode: enforce / mx: mail.shop.example / mx: backup.old-mailer.example / max_age: 604800) and announce it in the TXT record _mta-sts.shop.example.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Nobody tells you when mail cannot be encrypted</span></summary>
+<div class="body">
+<p>Large senders would send a report every day.</p>
+<div class="seen"><div class="mono"><span class="where">TXT _smtp._tls.shop.example</span><br>the name does not exist</div></div>
+<p><strong>What to do:</strong> Add an address for the reports.</p><pre><span class="add">+ _smtp._tls.shop.example. TXT &#34;v=TLSRPTv1; rua=mailto:postmaster@shop.example&#34;</span>
+</pre></div>
+</details>
+<h2 id="take">Can somebody take over one of your names?</h2>
+<details open>
+<summary><span class="level critical">critical</span><span>events.shop.example leads to summer-event-2019.example, and nobody owns it</span></summary>
+<div class="body">
+<p>Whoever registers summer-event-2019.example decides what your visitors see at events.shop.example, and can get a valid certificate for it.</p>
+<div class="seen"><div class="mono"><span class="where">CNAME events.shop.example</span><br>summer-event-2019.example</div><div class="mono"><span class="where">A summer-event-2019.example</span><br>the name does not exist</div><div class="mono"><span class="where">NS summer-event-2019.example</span><br>the name does not exist</div><div class="mono"><span class="where">https://rdap.registry.example/domain/summer-event-2019.example</span><br>status 404, the registry does not know it</div></div>
+<p><strong>What to do:</strong> Remove the record.</p><pre><span class="remove">- events.shop.example. CNAME summer-event-2019.example.</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>crm.shop.example leads to a place at Azure that nobody uses</span></summary>
+<div class="body">
+<p>Anybody with an account at Azure can take the place. Then your visitors see their page under your name, and cookies of your domain may go there.</p>
+<div class="seen"><div class="mono"><span class="where">CNAME crm.shop.example</span><br>shop-crm.azurewebsites.net</div><div class="mono"><span class="where">A shop-crm.azurewebsites.net</span><br>the name does not exist</div></div>
+<p><strong>What to do:</strong> Remove the record.</p><pre><span class="remove">- crm.shop.example. CNAME shop-crm.azurewebsites.net.</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>status.shop.example leads to a place at GitHub Pages that nobody uses</span></summary>
+<div class="body">
+<p>Anybody with an account at GitHub Pages can take the place. Then your visitors see their page under your name, and cookies of your domain may go there.</p>
+<div class="seen"><div class="mono"><span class="where">CNAME status.shop.example</span><br>shop-status.github.io</div><div class="mono"><span class="where">GET http://status.shop.example/</span><br>&lt;p&gt;There isn&#39;t a GitHub Pages site here.&lt;/p&gt;</div></div>
+<p><strong>What to do:</strong> Remove the record.</p><pre><span class="remove">- status.shop.example. CNAME shop-status.github.io.</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>printer.shop.example shows an address of your internal network</span></summary>
+<div class="body">
+<p>It is of no use to visitors, but it tells others how your network looks.</p>
+<div class="seen"><div class="mono"><span class="where">A printer.shop.example</span><br>10.0.4.17</div></div>
+<p><strong>What to do:</strong> Remove it from the public DNS.</p><pre><span class="remove">- printer.shop.example. A 10.0.4.17</span>
+</pre></div>
+</details>
+<h2 id="listen">Can somebody get between you and your visitors?</h2>
+<details open>
+<summary><span class="level high">high</span><span>The certificate of shop.example and www.shop.example has ended at some of its servers</span></summary>
+<div class="body">
+<p>Browsers show a warning instead of your page. People learn to click it away.</p>
+<div class="seen"><div class="mono"><span class="where">shop.example (198.51.100.21), port 443</span><br>ended on 2026-12-19</div><div class="mono"><span class="where">www.shop.example (198.51.100.21), port 443</span><br>ended on 2026-12-19</div></div>
+<p><strong>What to do:</strong> Renew it, and let a program do this in future.</p></div>
+</details>
+<details>
+<summary><span class="level high">high</span><span>Plain http does not lead to the encrypted page at shop.example and www.shop.example</span></summary>
+<div class="body">
+<p>Whoever types the name without https stays in the open.</p>
+<div class="seen"><div class="mono"><span class="where">GET http://shop.example/</span><br>status 200</div><div class="mono"><span class="where">GET http://www.shop.example/</span><br>status 200</div></div>
+<p><strong>What to do:</strong> Redirect every request to https.</p></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>Old versions of TLS are still allowed at shop.example and www.shop.example</span></summary>
+<div class="body">
+<p>TLS 1.0 and 1.1 have known holes and were given up in 2021 (RFC 8996). No browser of the last years needs them.</p>
+<div class="seen"><div class="mono"><span class="where">shop.example (198.51.100.20), port 443</span><br>accepts TLS 1.0 and TLS 1.1</div><div class="mono"><span class="where">www.shop.example (198.51.100.20), port 443</span><br>accepts TLS 1.0 and TLS 1.1</div></div>
+<p><strong>What to do:</strong> Allow TLS 1.2 and 1.3 only.</p></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>Browsers are not told to use https for shop.example and www.shop.example</span></summary>
+<div class="body">
+<p>The first request of every visit may go out in the open. In a foreign network somebody can answer it.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/</span><br>no Strict-Transport-Security</div><div class="mono"><span class="where">GET https://www.shop.example/</span><br>no Strict-Transport-Security</div></div>
+<p><strong>What to do:</strong> Send this header with every answer over https.</p><pre><span class="add">+ Strict-Transport-Security: max-age=31536000</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>The answers of your DNS are not signed</span></summary>
+<div class="body">
+<p>A resolver cannot tell a true answer from a planted one.</p>
+<div class="seen"><div class="mono"><span class="where">DS shop.example</span><br>there is no such record</div></div>
+<p><strong>What to do:</strong> Switch on DNSSEC at your DNS provider, and give the DS record to your registrar.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Every authority in the world may issue certificates for you</span></summary>
+<div class="body">
+<p>One of them that is careless or cheated is enough.</p>
+<div class="seen"><div class="mono"><span class="where">CAA shop.example</span><br>there is no such record</div></div>
+<p><strong>What to do:</strong> Name the authority that you use.</p></div>
+</details>
+<h2 id="page">Can a foreign script or frame misuse your page?</h2>
+<details>
+<summary><span class="level medium">medium</span><span>The cookie session is sent without Secure, HttpOnly and SameSite</span></summary>
+<div class="body">
+<p>It can be read by a script, or on the way when it is sent without encryption.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, set-cookie</span><br>session=...; Path=/</div></div>
+<p><strong>What to do:</strong> Set cookies with Secure, HttpOnly and SameSite=Lax.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Nothing limits which scripts may run</span></summary>
+<div class="body">
+<p>If somebody finds a way to put text into your page, that text can be a program.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, content-security-policy</span><br>there is no such header</div></div>
+<p><strong>What to do:</strong> Write down where your scripts come from in a Content-Security-Policy. Begin with Content-Security-Policy-Report-Only, which only reports.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Foreign pages can show yours in an invisible frame</span></summary>
+<div class="body">
+<p>Visitors think that they click on a game, and click on your buttons.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, x-frame-options</span><br>there is no such header</div></div>
+<p><strong>What to do:</strong> Send this header.</p><pre><span class="add">+ X-Frame-Options: SAMEORIGIN</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>Browsers may guess what a file is</span></summary>
+<div class="body">
+<p>A picture that somebody has uploaded could be run as a script.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, x-content-type-options</span><br>there is no such header</div></div>
+<p><strong>What to do:</strong> Send this header.</p><pre><span class="add">+ X-Content-Type-Options: nosniff</span>
+</pre></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>The server tells its version: Apache/2.4.29 (Ubuntu)</span></summary>
+<div class="body">
+<p>Programs that look for old versions with known holes find it in a second.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, server</span><br>Apache/2.4.29 (Ubuntu)</div></div>
+<p><strong>What to do:</strong> Switch this off in the settings of the server.</p></div>
+</details>
+<details>
+<summary><span class="level low">low</span><span>The server tells its version: PHP/5.6.40</span></summary>
+<div class="body">
+<p>Programs that look for old versions with known holes find it in a second.</p>
+<div class="seen"><div class="mono"><span class="where">GET https://shop.example/, x-powered-by</span><br>PHP/5.6.40</div></div>
+<p><strong>What to do:</strong> Switch this off in the settings of the server.</p></div>
+</details>
+<h2 id="breaks">Will something break by itself?</h2>
+<details>
+<summary><span class="level medium">medium</span><span>The certificate of shop.example ends in 8 days</span></summary>
+<div class="body">
+<p>Programs renew it much earlier, so this one seems to be forgotten.</p>
+<div class="seen"><div class="mono"><span class="where">shop.example (198.51.100.20), port 443</span><br>2026-10-04 to 2027-01-01</div></div>
+<p><strong>What to do:</strong> Look why it was not renewed.</p></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>The domain is paid for 21 more days</span></summary>
+<div class="body">
+<p>After that anybody can buy it, with all mail that is sent to it.</p>
+<div class="seen"><div class="mono"><span class="where">https://rdap.registry.example/domain/shop.example</span><br>registered until 2027-01-14</div></div>
+<p><strong>What to do:</strong> Renew it, and switch on automatic renewal.</p></div>
+</details>
+<details>
+<summary><span class="level medium">medium</span><span>The name server ns3.hoster.example does not answer for the domain</span></summary>
+<div class="body">
+<p>A part of your visitors has to wait for a second try, on every visit.</p>
+<div class="seen"><div class="mono"><span class="where">SOA shop.example at ns3.hoster.example</span><br>203.0.113.3: answers REFUSED</div></div>
+<p><strong>What to do:</strong> Repair it, or remove it here and at your registrar.</p><pre><span class="remove">- shop.example. NS ns3.hoster.example.</span>
+</pre></div>
+</details>
+
+<h2>All of it that records and headers can repair</h2>
+<pre><span class="remove">- _dmarc.shop.example. TXT &#34;v=DMARC1; p=none&#34;</span>
+<span class="add">+ _dmarc.shop.example. TXT &#34;v=DMARC1; p=reject; rua=mailto:postmaster@shop.example&#34;</span>
+<span class="add">+ _smtp._tls.shop.example. TXT &#34;v=TLSRPTv1; rua=mailto:postmaster@shop.example&#34;</span>
+<span class="remove">- crm.shop.example. CNAME shop-crm.azurewebsites.net.</span>
+<span class="remove">- events.shop.example. CNAME summer-event-2019.example.</span>
+<span class="remove">- printer.shop.example. A 10.0.4.17</span>
+<span class="remove">- shop.example. MX 20 backup.old-mailer.example.</span>
+<span class="remove">- shop.example. NS ns3.hoster.example.</span>
+<span class="remove">- shop.example. TXT &#34;v=spf1 a mx include:_spf.letters.example include:_spf.tickets.example include:_spf.crm.example include:spf.old-mailer.example ?all&#34;</span>
+<span class="add">+ shop.example. TXT &#34;v=spf1 ip4:198.51.100.20 ip4:198.51.100.21 ip4:198.51.100.25 include:_spf.tickets.example include:_spf.crm.example ~all&#34;</span>
+<span class="remove">- status.shop.example. CNAME shop-status.github.io.</span>
+<span class="add">+ Strict-Transport-Security: max-age=31536000</span>
+<span class="add">+ X-Content-Type-Options: nosniff</span>
+<span class="add">+ X-Frame-Options: SAMEORIGIN</span>
+</pre>
+
+<h2>Who may send mail for you</h2>
+<div class="tree"><strong>12 of 10 lookups</strong>, 69 addresses
+<div class="meter" aria-hidden="true"><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="over"></i><i class="over"></i></div>
+<ul>
+<li><code>a</code>
+<span class="n">1 lookup, 2 addresses</span></li>
+<li><code>mx</code>
+<span class="n">1 lookup, 1 address</span></li>
+<li><code>include:_spf.letters.example</code>
+<span class="n">1 lookup, 32 addresses</span><ul>
+<li><code>ip4:203.0.113.64/27</code>
+<span class="n">32 addresses</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:_spf.tickets.example</code>
+<span class="n">3 lookups, 32 addresses</span><ul>
+<li><code>include:a._spf.tickets.example</code>
+<span class="n">1 lookup, 16 addresses</span><ul>
+<li><code>ip4:203.0.113.128/28</code>
+<span class="n">16 addresses</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:b._spf.tickets.example</code>
+<span class="n">1 lookup, 16 addresses</span><ul>
+<li><code>ip4:203.0.113.144/28</code>
+<span class="n">16 addresses</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:_spf.crm.example</code>
+<span class="n">5 lookups, 34 addresses</span><ul>
+<li><code>include:eu._spf.crm.example</code>
+<span class="n">2 lookups, 1 address</span><ul>
+<li><code>a:out.crm.example</code>
+<span class="n">1 lookup, 1 address</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:us._spf.crm.example</code>
+<span class="n">1 lookup, 1 address</span><ul>
+<li><code>ip4:203.0.113.200</code>
+<span class="n">1 address</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:_spf.letters.example</code>
+<span class="n">1 lookup, 32 addresses</span><ul>
+<li><code>ip4:203.0.113.64/27</code>
+<span class="n">32 addresses</span></li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>-all</code>
+</li>
+</ul>
+</li>
+<li><code>include:spf.old-mailer.example</code>
+<span class="n">1 lookup</span><span class="bad">does not exist</span></li>
+<li><code>?all</code>
+</li>
+</ul>
+
+</div>
+
+<h2>Names below shop.example</h2>
+<table><tr><th>name</th><th>leads to</th></tr>
+<tr><td><code>crm.shop.example</code></td><td><code class="high">shop-crm.azurewebsites.net</code></td></tr>
+<tr><td><code>events.shop.example</code></td><td><code class="high">summer-event-2019.example</code></td></tr>
+<tr><td><code>printer.shop.example</code></td><td><code class="high">10.0.4.17</code></td></tr>
+<tr><td><code>status.shop.example</code></td><td><code class="high">shop-status.github.io</code></td></tr>
+<tr><td><code>blog.shop.example</code></td><td><code class="">198.51.100.20</code></td></tr>
+<tr><td><code>mail.shop.example</code></td><td><code class="">198.51.100.25</code></td></tr>
+<tr><td><code>www.shop.example</code></td><td><code class="">shop.example</code></td></tr>
+</table>
+
+<footer>228 questions in 0.69 s. Everything here is public: DNS answers, one visit to the website, and the logs of certificates.</footer>
+</html>
